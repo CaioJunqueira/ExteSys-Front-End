@@ -44,8 +44,7 @@ git checkout -b feature/nome-da-feature
 git commit -m "Sua mensagem de confirmação aqui"
 git push
 ```
-- Criar um Pull Request (PR)
-Agora vá até o GitHub e clique em "Compare & pull request" para fazer o merge da feature com a main.
+- Criar um Pull Request (PR). Agora vá até o GitHub e clique em "Compare & pull request" para fazer o merge da feature com a main.
 
 - Posteriormente suas alterações serão revisadas pelo Scrum Master e "mergeadas" com a branch main.
 
