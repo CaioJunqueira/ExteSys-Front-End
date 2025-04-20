@@ -1,12 +1,63 @@
-# React + Vite
+# ExteSys Front-End
+## Siga as intruções
+### Passo 1: 
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+- Antes de começar a contribuir para o projeto, certifique-se de ter os seguintes pré-requisitos instalados no seu sistema:
 
-Currently, two official plugins are available:
+> Node.js e npm: Você precisa do Node.js e do npm para executar o projeto Node.js. Você pode baixar e instalar o Node.js no site oficial (https://nodejs.org/).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### Passo 2: Clonar o Repositório
 
-## Expanding the ESLint configuration
+- Você precisa clonar o repositório do projeto Node.js para a sua máquina local. Use o Git para fazer isso:
+```
+git clone <URL-do-repositório>
+cd <diretório-do-projeto>
+```
 
-If you are developing a production application, we recommend using TypeScript and enable type-aware lint rules. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Passo 3: Configurar o Projeto Node.js
+
+- Assumindo que o código-fonte do projeto Node.js já está no repositório, você pode configurar o projeto Node.js instalando suas dependências. No diretório do projeto, execute os seguintes comandos:
+
+```
+npm install
+```
+- Isso instalará todas as dependências necessárias do projeto Node.js.
+
+
+### Passo 4: Iniciar a Aplicação Node.js
+
+- Depois de instalar as dependências, você pode iniciar a aplicação Node.js:
+
+```
+npm run dev
+```
+
+### Agora é só codar
+
+
+### Como contribuir 
+
+- Faça uma branch com o nome da feature que você está desenvolvendo, e faça os commits nela.
+
+```
+git checkout -b feature/nome-da-feature
+git commit -m "Sua mensagem de confirmação aqui"
+git push
+```
+- Criar um Pull Request (PR). Agora vá até o GitHub e clique em "Compare & pull request" para fazer o merge da feature com a main.
+
+- Posteriormente suas alterações serão revisadas pelo Scrum Master e "mergeadas" com a branch main.
+
+```
+git add .
+git commit -m "Sua mensagem de confirmação aqui"
+git push
+```
+### Recomendação de extensões:
+
+- **Prettier:** Auto formatador de código, para padronizar a indentação do código;
+- **Commitji:** Mensagens de commit personalizadas;
+- **Material Icon Theme:** Melhora a visualização de arquivos no explorer do VSCode;
+- **Gitlens:** Funcionalidades úteis para integrar VSCode com Git;
+- **ESLint:** Ajuda a encontrar erros e bugs no código;
+- **ES7 React/Redux/GraphQL/React-Native snippets extension:** Adiciona snipets para acelerar o desenvolvimento;
