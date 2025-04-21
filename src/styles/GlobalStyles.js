@@ -1,4 +1,5 @@
 import { createGlobalStyle } from "styled-components";
+import { GeneralBackgroundDarkPurple } from "../config/colors";
 
 export default createGlobalStyle`
     *{
@@ -10,5 +11,6 @@ export default createGlobalStyle`
 
     body{
         font-family: "Manrope", 'sans-serif';
+        background-color: ${GeneralBackgroundDarkPurple};
     }
 `;

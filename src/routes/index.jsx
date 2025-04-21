@@ -9,6 +9,8 @@ import ProjectSubmission from "../pages/ProjectSubmission";
 import FinishedProjects from "../pages/FinishedProjects";
 import Page404 from "../pages/Page404";
 
+import MainLayout from "../layouts/MainLayout";
+
 export default function MainRoute() {
   return (
     <BrowserRouter>
@@ -19,11 +21,13 @@ export default function MainRoute() {
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<SignUp />} />
 
-        <Route path="/home" element={<Home />} />
-        <Route path="/project-submission" element={<ProjectSubmission />} />
-        <Route path="/available-projects" element={<AvailableProjects />} />
-        <Route path="/project-proposals" element={<ProjectProposals />} />
-        <Route path="/finished-projects" element={<FinishedProjects />} />
+        <Route element={<MainLayout />}>
+          <Route path="/home" element={<Home />} />
+          <Route path="/project-submission" element={<ProjectSubmission />} />
+          <Route path="/available-projects" element={<AvailableProjects />} />
+          <Route path="/project-proposals" element={<ProjectProposals />} />
+          <Route path="/finished-projects" element={<FinishedProjects />} />
+        </Route>
 
         {/* Página 404 */}
         <Route path="*" element={<Page404 />} />
