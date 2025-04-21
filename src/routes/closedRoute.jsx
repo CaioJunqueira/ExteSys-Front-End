@@ -21,56 +21,36 @@ export default function MainRoute() {
           <Routes>
             <Route path="/" element={<Navigate to="/login" />} />
 
-            {/* Páginas de autenticação */}
+            {/* Páginas públicas */}
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<SignUp />} />
 
-            {/* Rotas protegidas para admin */}
-            <Route element={<PrivateRoute requireAdmin />}>
-              <Route path="/home" element={<Home />} />
-              <Route
-                path="/project-submission"
-                element={<ProjectSubmission />}
-              />
-              <Route
-                path="/available-projects"
-                element={<AvailableProjects />}
-              />
-              <Route path="/project-proposals" element={<ProjectProposals />} />
-              <Route path="/finished-projects" element={<FinishedProjects />} />
-            </Route>
-
-            {/* Rotas protegidas para professor */}
-
-            <Route element={<PrivateRoute requireTeacher />}>
-              <Route path="/home" element={<Home />} />
-              <Route
-                path="/project-submission"
-                element={<ProjectSubmission />}
-              />
-              <Route
-                path="/available-projects"
-                element={<AvailableProjects />}
-              />
-              <Route path="/project-proposals" element={<ProjectProposals />} />
-              <Route path="/finished-projects" element={<FinishedProjects />} />
-            </Route>
-
-            {/* Rotas protegidas para aluno */}
-
+            {/* Aluno */}
             <Route element={<PrivateRoute requireStudent />}>
               <Route path="/home" element={<Home />} />
-              <Route
-                path="/project-submission"
-                element={<ProjectSubmission />}
-              />
-              <Route
-                path="/available-projects"
-                element={<AvailableProjects />}
-              />
+              <Route path="/project-submission" element={<ProjectSubmission />} />
+              <Route path="/available-projects" element={<AvailableProjects />} />
             </Route>
 
-            {/* Página 404 */}
+            {/* Admin */}
+            <Route element={<PrivateRoute requireAdmin />}>
+              <Route path="/home" element={<Home />} />
+              <Route path="/project-submission" element={<ProjectSubmission />} />
+              <Route path="/available-projects" element={<AvailableProjects />} />
+              <Route path="/project-proposals" element={<ProjectProposals />} />
+              <Route path="/finished-projects" element={<FinishedProjects />} />
+            </Route>
+
+            {/* Professor */}
+            <Route element={<PrivateRoute requireTeacher />}>
+              <Route path="/home" element={<Home />} />
+              <Route path="/project-submission" element={<ProjectSubmission />} />
+              <Route path="/available-projects" element={<AvailableProjects />} />
+              <Route path="/project-proposals" element={<ProjectProposals />} />
+              <Route path="/finished-projects" element={<FinishedProjects />} />
+            </Route>
+
+            {/* Página não encontrada */}
             <Route path="*" element={<Page404 />} />
           </Routes>
         </BrowserRouter>
