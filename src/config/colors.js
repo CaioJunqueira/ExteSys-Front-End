@@ -25,6 +25,8 @@ export const LinkGray = "#A0A0AB";
 export const SidebarButtonPurple = "#0F0527";
 export const SidebarButtonHoverPurple = "#17083E";
 export const SidebarButtonStroke = "#20074B";
+export const MainWrapperBackground = "#160A34";
+export const HoverDropdownPurple = "#1A003B"
 
 //Gradients and Shadow Styles
 

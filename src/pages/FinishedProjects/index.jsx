@@ -1,9 +1,10 @@
+import MainContentWrapper from "../../components/MainContentWrapper";
 
 
 export default function FinishedProjects() {
     return (
         <>
-        <h1>Finished Projects Page</h1>
+        <MainContentWrapper></MainContentWrapper>
         </>
     )
 }

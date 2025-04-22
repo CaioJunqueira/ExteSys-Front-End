@@ -1,9 +1,9 @@
-
+import MainContentWrapper from "../../components/MainContentWrapper";
 
 export default function AvailableProjects() {
     return (
         <>
-        <h1>Available Projects Page</h1>
+        <MainContentWrapper></MainContentWrapper>
         </>
     )
 }

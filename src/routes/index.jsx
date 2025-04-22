@@ -10,6 +10,7 @@ import FinishedProjects from "../pages/FinishedProjects";
 import Page404 from "../pages/Page404";
 
 import MainLayout from "../layouts/MainLayout";
+import SidebarLayout from "../layouts/SidebarLayout";
 
 export default function MainRoute() {
   return (
@@ -17,12 +18,17 @@ export default function MainRoute() {
       <Routes>
         <Route path="/" element={<Navigate to="/login" />} />
 
-        {/* Páginas de autenticação */}
+        {/* Páginas públicas */}
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<SignUp />} />
 
-        <Route element={<MainLayout />}>
+        {/* Página Home: sidebar sem header */}
+        <Route element={<SidebarLayout />}>
           <Route path="/home" element={<Home />} />
+        </Route>
+
+        {/* Outras páginas: sidebar + header */}
+        <Route element={<MainLayout />}>
           <Route path="/project-submission" element={<ProjectSubmission />} />
           <Route path="/available-projects" element={<AvailableProjects />} />
           <Route path="/project-proposals" element={<ProjectProposals />} />
