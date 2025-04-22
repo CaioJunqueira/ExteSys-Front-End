@@ -1,9 +1,9 @@
 import FilterDropDown from "../FilterDropdown";
-import { ContentWrapper, WrapperHeader, Title } from "./styled";
+import { ContentWrapper, WrapperHeader, Title, ChildrenWrapper } from "./styled";
 import PropTypes from "prop-types";
 import { useLocation } from "react-router-dom";
 
-export default function MainContentWrapper({ children, width }) {
+export default function MainContentWrapper({ children, width, columnContent }) {
   const location = useLocation();
 
   const getTitle = () => {
@@ -31,7 +31,9 @@ export default function MainContentWrapper({ children, width }) {
           <FilterDropDown />
         </WrapperHeader>
       )}
-      {children}
+      <ChildrenWrapper column={columnContent}>
+        {children}
+      </ChildrenWrapper>
     </ContentWrapper>
   );
 }
@@ -39,4 +41,5 @@ export default function MainContentWrapper({ children, width }) {
 MainContentWrapper.propTypes = {
   children: PropTypes.node,
   width: PropTypes.string,
+  columnContent: PropTypes.bool,
 };

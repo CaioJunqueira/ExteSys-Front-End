@@ -28,7 +28,7 @@ export const PurpleButtonContainer = styled.button`
   font-size: ${(props) => props.fontSize || "14px"};
   font-weight: 600;
   width: ${(props) => props.width || "370px"};
-  height: 44px;
+  height: ${(props) => props.height || "44px"};
   transition: background 0.2s, transform 0.2s;
   margin: ${(props) => props.margin || "0px"};
 

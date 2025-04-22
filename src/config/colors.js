@@ -26,14 +26,15 @@ export const SidebarButtonPurple = "#0F0527";
 export const SidebarButtonHoverPurple = "#17083E";
 export const SidebarButtonStroke = "#20074B";
 export const MainWrapperBackground = "#160A34";
-export const HoverDropdownPurple = "#1A003B"
+export const HoverDropdownPurple = "#1A003B";
+export const InvertedCardBackground = "#120028";
 
 //Gradients and Shadow Styles
 
-export const backgroundGradient =
+export const BackgroundGradient =
   "linear-gradient(-129deg, #1F0541 -5%, #000000 50%)";
 export const LoginCardBoxShadow = "20px 40px 60px 0px rgba(0, 0, 0, 50%)";
 export const CardBoxShadow = "0px 4px 4px 0px rgba(0, 0, 0, 25%)";
-export const iconContainerBoxShadow =
+export const IconContainerBoxShadow =
   "box-shadow: inset 0px 1px 5.400000095367432px 2px rgba(0, 0, 0, 25%)";
 export const SideBarBoxShadow = "0px 8px 28px 0px rgba(1, 5, 17, 30%)";

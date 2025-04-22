@@ -11,7 +11,7 @@ export const CardWrapper = styled.div`
   justify-content: center;
   width: 490px;
   min-height: 460px;
-  height: auto;
+  height: fit-content;
   background-color: ${GeneralBackgroundDarkPurple};
   box-shadow: ${LoginCardBoxShadow};
   border-radius: 20px;

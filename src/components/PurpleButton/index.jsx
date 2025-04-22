@@ -9,6 +9,7 @@ import PropTypes from "prop-types";
 export default function PurpleButton({
   children,
   margin,
+  height,
   width,
   fontSize,
   type = "button",
@@ -20,6 +21,7 @@ export default function PurpleButton({
     <PurpleButtonContainer
       margin={margin}
       width={width}
+      height={height}
       fontSize={fontSize}
       type={type}
       onClick={onClick}
@@ -46,6 +48,7 @@ PurpleButton.propTypes = {
   children: PropTypes.node.isRequired,
   margin: PropTypes.string,
   width: PropTypes.string,
+  height: PropTypes.string,
   fontSize: PropTypes.string,
   type: PropTypes.oneOf(["button", "submit", "reset"]),
   onClick: PropTypes.func,
