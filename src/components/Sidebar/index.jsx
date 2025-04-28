@@ -11,8 +11,6 @@ import {
   UserName,
 } from "./styled";
 
-import { useLocation, useNavigate } from "react-router-dom";
-
 import LogoSidebarImage from "../../assets/Logo-ExteSys-sidebar-white.svg";
 import SidebarCloseIcon from "../../assets/close-sidebar-icon.svg";
 import PurpleButton from "../PurpleButton";
@@ -32,12 +30,31 @@ import ProjectIconPurple from "../../assets/project-icon-purple.svg";
 import ProjectDoneIconPurple from "../../assets/project-done-icon-purple.svg";
 import ProjectProposalIconPurple from "../../assets/proposal-icon-purple.svg";
 
+import { useLocation, useNavigate } from "react-router-dom";
+import { logout } from "../../store/slices/authSlice";
+import { useSelector, useDispatch } from "react-redux";
+import { useEffect } from "react";
+import { fetchUserData } from "../../store/slices/authSlice";
+
 export default function Sidebar() {
-  const location = useLocation();
-  const navigate = useNavigate();
   const [isCollapsed, setIsCollapsed] = useState(false);
 
+  const location = useLocation();
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  const { user, isAuthenticated, role } = useSelector((state) => state.auth);
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      dispatch(fetchUserData());
+    }
+  }, [isAuthenticated, dispatch]);
+
+
+
   const handleExit = () => {
+    dispatch(logout());
     navigate("/login", { replace: true });
   };
 
@@ -72,6 +89,21 @@ export default function Sidebar() {
     },
   ];
 
+  // Aqui fazemos o filtro baseado no role
+  const filteredButtons = buttonsData.filter((btn) => {
+    if (role === "admin" || role === "teacher") {
+      return true; // mostra todos
+    }
+    if (role === "student") {
+      // Para estudante, só deixa "Submissão de projetos" e "Projetos disponíveis"
+      return (
+        btn.label === "Submissão de projetos" ||
+        btn.label === "Projetos disponíveis"
+      );
+    }
+    return false; // Se o role não for reconhecido, não mostra nenhum botão
+  });
+
   return (
     <SidebarContainer $collapsed={isCollapsed}>
       <SidebarHeader>
@@ -87,7 +119,7 @@ export default function Sidebar() {
       {!isCollapsed && (
         <MainContent>
           <ButtonsSection>
-            {buttonsData.map((btn) => (
+            {filteredButtons.map((btn) => (
               <SidebarButton
                 key={btn.path}
                 icon={
@@ -107,7 +139,7 @@ export default function Sidebar() {
 
           <ProfileContainer>
             <img src={UserLoggedIcon} alt="user logged icon" />
-            <UserName>João da Silva</UserName>
+            <UserName>{user ? ` ${user.name}` : ""}</UserName>
           </ProfileContainer>
 
           <PurpleButton icon={LogoutIcon} width="100%" onClick={handleExit}>

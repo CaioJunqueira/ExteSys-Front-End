@@ -11,15 +11,15 @@ const PrivateRoute = ({ requireAdmin, requireTeacher, requireStudent }) => {
     return <Navigate to="/login" />;
   }
 
-  if (requireAdmin && role !== 'Admin' && !token) {
+  if (requireAdmin && role !== 'admin' && !token) {
     return <Navigate to="/login" />;
   }
 
-  if (requireTeacher && role !== 'Manager' && !token) {
+  if (requireTeacher && role !== 'teacher' && !token) {
     return <Navigate to="/login" />;
   }
 
-  if (requireStudent && role !== 'Participant' && !token) {
+  if (requireStudent && role !== 'student' && !token) {
     return <Navigate to="/login" />;
   }
 

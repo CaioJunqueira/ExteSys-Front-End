@@ -7,7 +7,7 @@ import DividerLine from "../../components/DividerLine";
 export default function ProjectSubmission() {
   return (
     <>
-      <MainContentWrapper width="720px">
+      <MainContentWrapper column width="720px">
         <form action="submit">
           <SubmitContainer>
             <GeneralInput

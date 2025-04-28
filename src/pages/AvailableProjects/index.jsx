@@ -61,6 +61,204 @@ export default function AvailableProjects() {
             Demonstrar interesse
           </PurpleButton>
         </ProjectCard>
+        <ProjectCard
+          title="Projeto de Robótica"
+          vagas={10}
+          horas={40}
+          area="Tecnologia"
+          periodicidade="Semanal"
+          publicoAlvo="Alunos do ensino médio"
+          docenteResponsavel="Prof. João Silva"
+        >
+          <PurpleButton
+            icon={QuestionMarkIcon}
+            width="270px"
+            height="38px"
+            fontSize="13px"
+          >
+            Demonstrar interesse
+          </PurpleButton>
+        </ProjectCard>
+        <ProjectCard
+          title="Projeto de Robótica"
+          vagas={10}
+          horas={40}
+          area="Tecnologia"
+          periodicidade="Semanal"
+          publicoAlvo="Alunos do ensino médio"
+          docenteResponsavel="Prof. João Silva"
+        >
+          <PurpleButton
+            icon={QuestionMarkIcon}
+            width="270px"
+            height="38px"
+            fontSize="13px"
+          >
+            Demonstrar interesse
+          </PurpleButton>
+        </ProjectCard>
+        <ProjectCard
+          title="Projeto de Robótica"
+          vagas={10}
+          horas={40}
+          area="Tecnologia"
+          periodicidade="Semanal"
+          publicoAlvo="Alunos do ensino médio"
+          docenteResponsavel="Prof. João Silva"
+        >
+          <PurpleButton
+            icon={QuestionMarkIcon}
+            width="270px"
+            height="38px"
+            fontSize="13px"
+          >
+            Demonstrar interesse
+          </PurpleButton>
+        </ProjectCard>
+        <ProjectCard
+          title="Projeto de Robótica"
+          vagas={10}
+          horas={40}
+          area="Tecnologia"
+          periodicidade="Semanal"
+          publicoAlvo="Alunos do ensino médio"
+          docenteResponsavel="Prof. João Silva"
+        >
+          <PurpleButton
+            icon={QuestionMarkIcon}
+            width="270px"
+            height="38px"
+            fontSize="13px"
+          >
+            Demonstrar interesse
+          </PurpleButton>
+        </ProjectCard>
+        <ProjectCard
+          title="Projeto de Robótica"
+          vagas={10}
+          horas={40}
+          area="Tecnologia"
+          periodicidade="Semanal"
+          publicoAlvo="Alunos do ensino médio"
+          docenteResponsavel="Prof. João Silva"
+        >
+          <PurpleButton
+            icon={QuestionMarkIcon}
+            width="270px"
+            height="38px"
+            fontSize="13px"
+          >
+            Demonstrar interesse
+          </PurpleButton>
+        </ProjectCard>
+        <ProjectCard
+          title="Projeto de Robótica"
+          vagas={10}
+          horas={40}
+          area="Tecnologia"
+          periodicidade="Semanal"
+          publicoAlvo="Alunos do ensino médio"
+          docenteResponsavel="Prof. João Silva"
+        >
+          <PurpleButton
+            icon={QuestionMarkIcon}
+            width="270px"
+            height="38px"
+            fontSize="13px"
+          >
+            Demonstrar interesse
+          </PurpleButton>
+        </ProjectCard>
+        <ProjectCard
+          title="Projeto de Robótica"
+          vagas={10}
+          horas={40}
+          area="Tecnologia"
+          periodicidade="Semanal"
+          publicoAlvo="Alunos do ensino médio"
+          docenteResponsavel="Prof. João Silva"
+        >
+          <PurpleButton
+            icon={QuestionMarkIcon}
+            width="270px"
+            height="38px"
+            fontSize="13px"
+          >
+            Demonstrar interesse
+          </PurpleButton>
+        </ProjectCard>
+        <ProjectCard
+          title="Projeto de Robótica"
+          vagas={10}
+          horas={40}
+          area="Tecnologia"
+          periodicidade="Semanal"
+          publicoAlvo="Alunos do ensino médio"
+          docenteResponsavel="Prof. João Silva"
+        >
+          <PurpleButton
+            icon={QuestionMarkIcon}
+            width="270px"
+            height="38px"
+            fontSize="13px"
+          >
+            Demonstrar interesse
+          </PurpleButton>
+        </ProjectCard>
+        <ProjectCard
+          title="Projeto de Robótica"
+          vagas={10}
+          horas={40}
+          area="Tecnologia"
+          periodicidade="Semanal"
+          publicoAlvo="Alunos do ensino médio"
+          docenteResponsavel="Prof. João Silva"
+        >
+          <PurpleButton
+            icon={QuestionMarkIcon}
+            width="270px"
+            height="38px"
+            fontSize="13px"
+          >
+            Demonstrar interesse
+          </PurpleButton>
+        </ProjectCard>
+        <ProjectCard
+          title="Projeto de Robótica"
+          vagas={10}
+          horas={40}
+          area="Tecnologia"
+          periodicidade="Semanal"
+          publicoAlvo="Alunos do ensino médio"
+          docenteResponsavel="Prof. João Silva"
+        >
+          <PurpleButton
+            icon={QuestionMarkIcon}
+            width="270px"
+            height="38px"
+            fontSize="13px"
+          >
+            Demonstrar interesse
+          </PurpleButton>
+        </ProjectCard>
+        <ProjectCard
+          title="Projeto de Robótica"
+          vagas={10}
+          horas={40}
+          area="Tecnologia"
+          periodicidade="Semanal"
+          publicoAlvo="Alunos do ensino médio"
+          docenteResponsavel="Prof. João Silva"
+        >
+          <PurpleButton
+            icon={QuestionMarkIcon}
+            width="270px"
+            height="38px"
+            fontSize="13px"
+          >
+            Demonstrar interesse
+          </PurpleButton>
+        </ProjectCard>
       </MainContentWrapper>
     </>
   );

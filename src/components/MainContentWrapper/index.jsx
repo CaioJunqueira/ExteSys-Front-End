@@ -24,14 +24,14 @@ export default function MainContentWrapper({ children, width, columnContent }) {
   const showHeader = location.pathname !== "/project-submission";
 
   return (
-    <ContentWrapper width={width}>
+    <ContentWrapper className="content-wrapper" width={width}>
       {showHeader && (
-        <WrapperHeader>
+        <WrapperHeader className="wrapper-header" >
           <Title>{getTitle()}</Title>
           <FilterDropDown />
         </WrapperHeader>
       )}
-      <ChildrenWrapper column={columnContent}>
+      <ChildrenWrapper className="children-wrapper" column={columnContent}>
         {children}
       </ChildrenWrapper>
     </ContentWrapper>

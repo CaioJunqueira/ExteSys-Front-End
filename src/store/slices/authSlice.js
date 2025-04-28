@@ -11,7 +11,7 @@ export const fetchUserData = createAsyncThunk(
 
     if (!userId) return rejectWithValue("ID do usuário não encontrado.");
 
-    const response = await api.get(`/participant/${userId}`);
+    const response = await api.get(`/users/${userId}`);
     return response.data;
   }
 );
@@ -33,6 +33,7 @@ const authSlice = createSlice({
   reducers: {
     login: (state, action) => {
       state.isAuthenticated = true;
+      state.user = action.payload.user;
       state.userId = action.payload.userId;
       state.role = action.payload.role;
       state.token = action.payload.token;

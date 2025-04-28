@@ -5,37 +5,17 @@ import {
   StrokeContainer,
 } from "../../config/colors";
 
-export const ChildrenWrapper = styled.div`
-  display: flex;
-  flex-direction: ${(props) => (props.column ? "column" : "row")};
-  justify-content: center;
-  width: 100%;
-  overflow-y: auto;
-  max-height: 100%;
-  padding-right: 8px;
 
-  /* Scrollbar styling */
-  &::-webkit-scrollbar {
-    width: 6px;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background-color: rgba(255, 255, 255, 0.2);
-    border-radius: 3px;
-  }
-
-  &::-webkit-scrollbar-track {
-    background-color: transparent;
-  }
-`;
 
 export const ContentWrapper = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
   width: ${(props) => props.width || "1145px"};
-  min-height: 520px;
-  height: fit-content;
+  height: 100%;
+max-height: 570px;
+overflow: hidden;
+
   background-color: ${MainWrapperBackground};
   border-radius: 10px;
   border: 1px solid ${StrokeContainer};
@@ -59,3 +39,33 @@ export const Title = styled.h1`
   font-weight: 600;
   color: ${PrimaryWhite};
 `;
+
+export const ChildrenWrapper = styled.div`
+  display: ${(props) => (props.column ? "flex" : "grid")};
+  gap: ${(props) => (props.column ? "0.5rem" : "1rem")};
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  flex-direction: ${(props) => (props.column ? "column" : "row")};
+  align-items: start;
+  justify-items: stretch;
+  width: 100%;
+  overflow-y: auto;
+  max-height: 100%;
+  padding: 20px 0;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+`;
+
+
+
+

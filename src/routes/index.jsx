@@ -1,4 +1,8 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { Provider } from "react-redux";
+import { PersistGate } from "redux-persist/lib/integration/react";
+import { store, persistor } from "../store";
+import PrivateRoute from "./privateRoute";
 
 import Home from "../pages/Home";
 import Login from "../pages/Login";
@@ -14,30 +18,58 @@ import SidebarLayout from "../layouts/SidebarLayout";
 
 export default function MainRoute() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Navigate to="/login" />} />
+    <Provider store={store}>
+      <PersistGate loading={null} persistor={persistor}>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Navigate to="/login" />} />
 
-        {/* Páginas públicas */}
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<SignUp />} />
+            {/* Páginas públicas */}
+            <Route path="/login" element={<Login />} />
+            <Route path="/signup" element={<SignUp />} />
 
-        {/* Página Home: sidebar sem header */}
-        <Route element={<SidebarLayout />}>
-          <Route path="/home" element={<Home />} />
-        </Route>
+            {/* Páginas privadas para Aluno */}
+            <Route element={<PrivateRoute requireStudent />}>
+              <Route element={<SidebarLayout />}>
+                <Route path="/home" element={<Home />} />
+              </Route>
+              <Route element={<MainLayout />}>
+                <Route path="/project-submission" element={<ProjectSubmission />} />
+                <Route path="/available-projects" element={<AvailableProjects />} />
+              </Route>
+            </Route>
 
-        {/* Outras páginas: sidebar + header */}
-        <Route element={<MainLayout />}>
-          <Route path="/project-submission" element={<ProjectSubmission />} />
-          <Route path="/available-projects" element={<AvailableProjects />} />
-          <Route path="/project-proposals" element={<ProjectProposals />} />
-          <Route path="/finished-projects" element={<FinishedProjects />} />
-        </Route>
+            {/* Páginas privadas para Admin */}
+            <Route element={<PrivateRoute requireAdmin />}>
+              <Route element={<SidebarLayout />}>
+                <Route path="/home" element={<Home />} />
+              </Route>
+              <Route element={<MainLayout />}>
+                <Route path="/project-submission" element={<ProjectSubmission />} />
+                <Route path="/available-projects" element={<AvailableProjects />} />
+                <Route path="/project-proposals" element={<ProjectProposals />} />
+                <Route path="/finished-projects" element={<FinishedProjects />} />
+              </Route>
+            </Route>
 
-        {/* Página 404 */}
-        <Route path="*" element={<Page404 />} />
-      </Routes>
-    </BrowserRouter>
+            {/* Páginas privadas para Professor */}
+            <Route element={<PrivateRoute requireTeacher />}>
+              <Route element={<SidebarLayout />}>
+                <Route path="/home" element={<Home />} />
+              </Route>
+              <Route element={<MainLayout />}>
+                <Route path="/project-submission" element={<ProjectSubmission />} />
+                <Route path="/available-projects" element={<AvailableProjects />} />
+                <Route path="/project-proposals" element={<ProjectProposals />} />
+                <Route path="/finished-projects" element={<FinishedProjects />} />
+              </Route>
+            </Route>
+
+            {/* Página não encontrada */}
+            <Route path="*" element={<Page404 />} />
+          </Routes>
+        </BrowserRouter>
+      </PersistGate>
+    </Provider>
   );
 }
