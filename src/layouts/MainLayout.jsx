@@ -35,5 +35,5 @@ const PageContent = styled.div`
   flex: 1;
   justify-content: center;
   position: relative;
-  overflow-y: auto;
+  overflow-y: hidden;
 `;
