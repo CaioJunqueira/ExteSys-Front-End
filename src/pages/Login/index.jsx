@@ -5,7 +5,6 @@ import {
   PasswordContainer,
   ForgotPassword,
   SignUpLink,
-  InputContainer,
 } from "./styled";
 import LogoContainer from "../../components/LogoContainer";
 import AuthenticationCard from "../../components/AuthenticationCard";
@@ -13,6 +12,8 @@ import GeneralInput from "../../components/GeneralInput";
 import PurpleButton from "../../components/PurpleButton";
 import InfoModal from "../../components/Modals/InfoModal";
 import GeneralErrorMessage from "../../components/GeneralErrorMessage";
+import InputContainer from "../../components/InputContainer";
+import ErrorMessage from "../../components/ErrorMessage";
 
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";

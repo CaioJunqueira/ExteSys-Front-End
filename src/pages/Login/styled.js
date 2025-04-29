@@ -55,9 +55,3 @@ export const SignUpLink = styled.span`
     margin-left: 5px;
   }
 `;
-
-export const InputContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-`

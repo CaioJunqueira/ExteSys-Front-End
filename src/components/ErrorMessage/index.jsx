@@ -1,9 +1,9 @@
 import PropTypes from "prop-types";
 import { ErrorMessageStyle } from "./styled";
 
-export default function ErrorMessage({children, maxWidth}) {
+export default function ErrorMessage({children, maxWidth, paddingLeft}) {
   return (
-    <ErrorMessageStyle maxWidth={maxWidth} >
+    <ErrorMessageStyle maxWidth={maxWidth}  paddingLeft={paddingLeft}>
       {children}
     </ErrorMessageStyle>
   );
@@ -12,4 +12,5 @@ export default function ErrorMessage({children, maxWidth}) {
 ErrorMessage.propTypes = {
   children: PropTypes.node.isRequired,
   maxWidth: PropTypes.string,
+  paddingLeft: PropTypes.string,
 };

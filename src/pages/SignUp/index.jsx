@@ -1,11 +1,12 @@
 import { GradientBackgroundWrapper } from "../../styles/GradientBackgroundWrapper";
-import { SignUpForm, Title, SignUpLink, InputContainer } from "./styled";
+import { SignUpForm, Title, SignUpLink } from "./styled";
 import LogoContainer from "../../components/LogoContainer";
 import AuthenticationCard from "../../components/AuthenticationCard";
 import GeneralInput from "../../components/GeneralInput";
 import PurpleButton from "../../components/PurpleButton";
 import ErrorMessage from "../../components/ErrorMessage";
 import GeneralErrorMessage from "../../components/GeneralErrorMessage";
+import InputContainer from "../../components/InputContainer"
 
 import { Link } from "react-router-dom";
 import { useState } from "react";
