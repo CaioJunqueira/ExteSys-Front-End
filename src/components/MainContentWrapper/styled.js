@@ -5,17 +5,13 @@ import {
   StrokeContainer,
 } from "../../config/colors";
 
-
-
 export const ContentWrapper = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
   width: ${(props) => props.width || "1145px"};
-  height: 100%;
-max-height: 570px;
-overflow: hidden;
-
+  min-height: 570px;
+  overflow-x: hidden;
   background-color: ${MainWrapperBackground};
   border-radius: 10px;
   border: 1px solid ${StrokeContainer};
@@ -43,14 +39,17 @@ export const Title = styled.h1`
 export const ChildrenWrapper = styled.div`
   display: ${(props) => (props.column ? "flex" : "grid")};
   gap: ${(props) => (props.column ? "0.5rem" : "1rem")};
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  grid-auto-rows: ${(props) =>
+    props.role === "student" ? "minmax(290px, auto)" : "minmax(333px, auto)"};
   flex-direction: ${(props) => (props.column ? "column" : "row")};
-  align-items: start;
-  justify-items: stretch;
+  padding-right: ${(props) => (props.column ? "7px" : "")};
+  align-items: center;
+  place-items: center;
   width: 100%;
   overflow-y: auto;
-  max-height: 100%;
-  padding: 20px 0;
+  flex: 1 1 auto;
+  min-height: 0;
 
   &::-webkit-scrollbar {
     width: 6px;
@@ -65,7 +64,3 @@ export const ChildrenWrapper = styled.div`
     background-color: transparent;
   }
 `;
-
-
-
-

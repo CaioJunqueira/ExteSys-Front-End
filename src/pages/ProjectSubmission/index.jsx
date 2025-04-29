@@ -7,7 +7,7 @@ import DividerLine from "../../components/DividerLine";
 export default function ProjectSubmission() {
   return (
     <>
-      <MainContentWrapper column width="720px">
+      <MainContentWrapper columnContent width="720px">
         <form action="submit">
           <SubmitContainer>
             <GeneralInput
@@ -16,14 +16,14 @@ export default function ProjectSubmission() {
               label="Tema do projeto"
               align
             />
-            <DividerLine />
+            <DividerLine maxWidth="550px" />
             <GeneralInput
               type="text"
               placeholder="Ex: Eletrônica"
               label="Área de atuação"
               align
             />
-            <DividerLine />
+            <DividerLine maxWidth="550px" />
 
             <GeneralInput
               type="text"
@@ -31,7 +31,7 @@ export default function ProjectSubmission() {
               label="Público-alvo"
               align
             />
-            <DividerLine />
+            <DividerLine maxWidth="550px" />
 
             <GeneralInput
               type="text"
@@ -39,7 +39,7 @@ export default function ProjectSubmission() {
               label="Docente responsável"
               align
             />
-            <DividerLine />
+            <DividerLine maxWidth="550px" />
 
             <GeneralInput
               type="text"
@@ -47,7 +47,7 @@ export default function ProjectSubmission() {
               label="Periodicidade"
               align
             />
-            <DividerLine />
+            <DividerLine maxWidth="550px" />
 
             <GeneralInput
               type="text"
@@ -55,7 +55,7 @@ export default function ProjectSubmission() {
               label="Vagas disponíveis"
               align
             />
-            <DividerLine />
+            <DividerLine maxWidth="550px" />
 
             <GeneralInput
               type="text"

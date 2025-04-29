@@ -1,10 +1,17 @@
 import FilterDropDown from "../FilterDropdown";
-import { ContentWrapper, WrapperHeader, Title, ChildrenWrapper } from "./styled";
+import {
+  ContentWrapper,
+  WrapperHeader,
+  Title,
+  ChildrenWrapper,
+} from "./styled";
 import PropTypes from "prop-types";
 import { useLocation } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 export default function MainContentWrapper({ children, width, columnContent }) {
   const location = useLocation();
+  const { role } = useSelector((state) => state.auth);
 
   const getTitle = () => {
     switch (location.pathname) {
@@ -26,12 +33,16 @@ export default function MainContentWrapper({ children, width, columnContent }) {
   return (
     <ContentWrapper className="content-wrapper" width={width}>
       {showHeader && (
-        <WrapperHeader className="wrapper-header" >
+        <WrapperHeader className="wrapper-header">
           <Title>{getTitle()}</Title>
           <FilterDropDown />
         </WrapperHeader>
       )}
-      <ChildrenWrapper className="children-wrapper" column={columnContent}>
+      <ChildrenWrapper
+        className="children-wrapper"
+        column={columnContent}
+        role={role}
+      >
         {children}
       </ChildrenWrapper>
     </ContentWrapper>
@@ -42,4 +53,5 @@ MainContentWrapper.propTypes = {
   children: PropTypes.node,
   width: PropTypes.string,
   columnContent: PropTypes.bool,
+  role: PropTypes.string,
 };

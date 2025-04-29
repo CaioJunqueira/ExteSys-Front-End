@@ -65,6 +65,67 @@ export default function FinishedProjects() {
           docenteResponsavel="Prof. João Silva"
         >
         </FinishedProjectCard>
+        <FinishedProjectCard
+          title="Projeto de Elétrica"
+          vagas={10}
+          horas={40}
+          area="Tecnologia"
+          periodicidade="Semanal"
+          publicoAlvo="Alunos do ensino médio"
+          docenteResponsavel="Prof. João Silva"
+        >
+        </FinishedProjectCard>
+        <FinishedProjectCard
+          title="Projeto de Elétrica"
+          vagas={10}
+          horas={40}
+          area="Tecnologia"
+          periodicidade="Semanal"
+          publicoAlvo="Alunos do ensino médio"
+          docenteResponsavel="Prof. João Silva"
+        >
+        </FinishedProjectCard>
+        <FinishedProjectCard
+          title="Projeto de Elétrica"
+          vagas={10}
+          horas={40}
+          area="Tecnologia"
+          periodicidade="Semanal"
+          publicoAlvo="Alunos do ensino médio"
+          docenteResponsavel="Prof. João Silva"
+        >
+        </FinishedProjectCard>
+        <FinishedProjectCard
+          title="Projeto de Elétrica"
+          vagas={10}
+          horas={40}
+          area="Tecnologia"
+          periodicidade="Semanal"
+          publicoAlvo="Alunos do ensino médio"
+          docenteResponsavel="Prof. João Silva"
+        >
+        </FinishedProjectCard>
+        <FinishedProjectCard
+          title="Projeto de Elétrica"
+          vagas={10}
+          horas={40}
+          area="Tecnologia"
+          periodicidade="Semanal"
+          publicoAlvo="Alunos do ensino médio"
+          docenteResponsavel="Prof. João Silva"
+        >
+        </FinishedProjectCard>
+        <FinishedProjectCard
+          title="Projeto de Elétrica"
+          vagas={10}
+          horas={40}
+          area="Tecnologia"
+          periodicidade="Semanal"
+          publicoAlvo="Alunos do ensino médio"
+          docenteResponsavel="Prof. João Silva"
+        >
+        </FinishedProjectCard>
+        
         
 
       </MainContentWrapper>

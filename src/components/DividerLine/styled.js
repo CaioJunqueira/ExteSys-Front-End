@@ -6,4 +6,5 @@ export const Line = styled.div`
   height: 1px;
   background-color: ${PrimaryWhite};
   opacity: 10%;
+  max-width: ${(props) => props.maxWidth || '100%'};
 `;
