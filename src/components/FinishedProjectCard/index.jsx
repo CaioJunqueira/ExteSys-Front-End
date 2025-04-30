@@ -13,10 +13,10 @@ import DoneIconGreen from "../../assets/done-icon-green.svg";
 import PropTypes from "prop-types";
 
 export default function FinishedProjectCard({
-  title,
-  vagas,
-  horas,
-  area,
+  tema,
+  areaDeAtuacao,
+  vagasDisponiveis,
+  cargaHoraria,
   periodicidade,
   publicoAlvo,
   docenteResponsavel,
@@ -25,7 +25,7 @@ export default function FinishedProjectCard({
     <CardWrapper>
       <ProjectInfo>
         <Header>
-          <Title>{title}</Title>
+          <Title>{tema}</Title>
           <IconContainer>
             <img src={DoneIconGreen} alt="icon done green" />
           </IconContainer>
@@ -33,16 +33,18 @@ export default function FinishedProjectCard({
         <InfosContainer>
           <Column>
             <Row>
-              Vagas: <span className="infos-text">{vagas}</span>
+              Área de atuação: <span className="infos-text">{areaDeAtuacao}</span>
             </Row>
+
             <Row>
-              Horas: <span className="infos-text">{horas}</span>
+              Carga horária: <span className="infos-text">{cargaHoraria}</span>
             </Row>
           </Column>
 
           <Column>
             <Row>
-              Área: <span className="infos-text">{area}</span>
+              Vagas disponíveis:{" "}
+              <span className="infos-text">{vagasDisponiveis}</span>
             </Row>
             <Row>
               Periodicidade: <span className="infos-text">{periodicidade}</span>

@@ -9,7 +9,7 @@ import PropTypes from "prop-types";
 import { useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 
-export default function MainContentWrapper({ children, width, columnContent }) {
+export default function MainContentWrapper({ children, width, columnContent, onFilterSelect }) {
   const location = useLocation();
   const { role } = useSelector((state) => state.auth);
 
@@ -35,7 +35,7 @@ export default function MainContentWrapper({ children, width, columnContent }) {
       {showHeader && (
         <WrapperHeader className="wrapper-header">
           <Title>{getTitle()}</Title>
-          <FilterDropDown />
+          <FilterDropDown onSelect={onFilterSelect} />
         </WrapperHeader>
       )}
       <ChildrenWrapper
@@ -54,4 +54,5 @@ MainContentWrapper.propTypes = {
   width: PropTypes.string,
   columnContent: PropTypes.bool,
   role: PropTypes.string,
+  onFilterSelect: PropTypes.func,
 };

@@ -9,10 +9,10 @@ import {
 import PropTypes from "prop-types";
 
 export default function ProjectCard({
-  title,
-  vagas,
-  horas,
-  area,
+  tema,
+  vagasDisponiveis,
+  cargaHoraria,
+  areaDeAtuacao,
   periodicidade,
   publicoAlvo,
   docenteResponsavel,
@@ -21,16 +21,16 @@ export default function ProjectCard({
   return (
     <CardWrapper>
       <ProjectInfo>
-        <Title>{title}</Title>
+        <Title>{tema}</Title>
         <InfosContainer>
           <Row>
-            Vagas: <span className="infos-text">{vagas}</span>
+            Área de atuação: <span className="infos-text">{areaDeAtuacao}</span>
           </Row>
           <Row>
-            Horas: <span className="infos-text">{horas}</span>
+            Vagas disponíveis: <span className="infos-text">{vagasDisponiveis}</span>
           </Row>
           <Row>
-            Área: <span className="infos-text">{area}</span>
+            Carga horária: <span className="infos-text">{cargaHoraria}</span>
           </Row>
           <Row>
             Periodicidade: <span className="infos-text">{periodicidade}</span>

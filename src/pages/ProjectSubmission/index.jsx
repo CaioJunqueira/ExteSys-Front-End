@@ -6,7 +6,7 @@ import DividerLine from "../../components/DividerLine";
 import InputContainer from "../../components/InputContainer";
 import ErrorMessage from "../../components/ErrorMessage";
 import GeneralErrorMessage from "../../components/GeneralErrorMessage";
-import InfoModal from "../../components/Modals/InfoModal"
+import InfoModal from "../../components/Modals/InfoModal";
 
 import { useState } from "react";
 import api from "../../services/axios";
@@ -25,7 +25,6 @@ export default function ProjectSubmission() {
   const [serverError, setServerError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [showModal, setShowModal] = useState(false);
-
 
   const { role } = useSelector((state) => state.auth);
 
@@ -125,12 +124,18 @@ export default function ProjectSubmission() {
       let status =
         role === "teacher" || role === "admin" ? "disponível" : "proposta";
 
+      // Função utilitária para capitalizar a primeira letra
+      const capitalizeFirstLetter = (string) => {
+        if (!string) return "";
+        return string.charAt(0).toUpperCase() + string.slice(1);
+      };
+
       const data = {
-        project_theme: projectTheme,
-        project_area: projectArea,
-        target_audience: targetAudience,
-        responsible_teacher: responsibleTeacher,
-        periodicity,
+        project_theme: capitalizeFirstLetter(projectTheme.trim()),
+        project_area: capitalizeFirstLetter(projectArea.trim()),
+        target_audience: capitalizeFirstLetter(targetAudience.trim()),
+        responsible_teacher: capitalizeFirstLetter(responsibleTeacher.trim()),
+        periodicity: capitalizeFirstLetter(periodicity.trim()),
         available_vacancies: availableVacancies,
         workload,
         createdBy,
@@ -148,7 +153,6 @@ export default function ProjectSubmission() {
       setWorkload("");
       setErrors({});
       setShowModal(true);
-
     } catch (error) {
       if (error.response && error.response.status === 400) {
         setServerError(

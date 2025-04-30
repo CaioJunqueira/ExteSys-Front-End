@@ -1,133 +1,29 @@
 import MainContentWrapper from "../../components/MainContentWrapper";
 import FinishedProjectCard from "../../components/FinishedProjectCard";
 
+import useFilteredProjects from "../../hooks/useFilteredProjects";
+
 export default function FinishedProjects() {
+  const {
+    filteredProjects,
+    handleFilterChange,
+  } = useFilteredProjects("finalizado");
+
   return (
     <>
-      <MainContentWrapper columnContent>
-        <FinishedProjectCard
-          title="Projeto de Elétrica"
-          vagas={10}
-          horas={40}
-          area="Tecnologia"
-          periodicidade="Semanal"
-          publicoAlvo="Alunos do ensino médio"
-          docenteResponsavel="Prof. João Silva"
-        >
-        </FinishedProjectCard>
-        <FinishedProjectCard
-          title="Projeto de Elétrica"
-          vagas={10}
-          horas={40}
-          area="Tecnologia"
-          periodicidade="Semanal"
-          publicoAlvo="Alunos do ensino médio"
-          docenteResponsavel="Prof. João Silva"
-        >
-        </FinishedProjectCard>
-        <FinishedProjectCard
-          title="Projeto de Elétrica"
-          vagas={10}
-          horas={40}
-          area="Tecnologia"
-          periodicidade="Semanal"
-          publicoAlvo="Alunos do ensino médio"
-          docenteResponsavel="Prof. João Silva"
-        >
-        </FinishedProjectCard>
-        <FinishedProjectCard
-          title="Projeto de Elétrica"
-          vagas={10}
-          horas={40}
-          area="Tecnologia"
-          periodicidade="Semanal"
-          publicoAlvo="Alunos do ensino médio"
-          docenteResponsavel="Prof. João Silva"
-        >
-        </FinishedProjectCard>
-        <FinishedProjectCard
-          title="Projeto de Elétrica"
-          vagas={10}
-          horas={40}
-          area="Tecnologia"
-          periodicidade="Semanal"
-          publicoAlvo="Alunos do ensino médio"
-          docenteResponsavel="Prof. João Silva"
-        >
-        </FinishedProjectCard>
-        <FinishedProjectCard
-          title="Projeto de Elétrica"
-          vagas={10}
-          horas={40}
-          area="Tecnologia"
-          periodicidade="Semanal"
-          publicoAlvo="Alunos do ensino médio"
-          docenteResponsavel="Prof. João Silva"
-        >
-        </FinishedProjectCard>
-        <FinishedProjectCard
-          title="Projeto de Elétrica"
-          vagas={10}
-          horas={40}
-          area="Tecnologia"
-          periodicidade="Semanal"
-          publicoAlvo="Alunos do ensino médio"
-          docenteResponsavel="Prof. João Silva"
-        >
-        </FinishedProjectCard>
-        <FinishedProjectCard
-          title="Projeto de Elétrica"
-          vagas={10}
-          horas={40}
-          area="Tecnologia"
-          periodicidade="Semanal"
-          publicoAlvo="Alunos do ensino médio"
-          docenteResponsavel="Prof. João Silva"
-        >
-        </FinishedProjectCard>
-        <FinishedProjectCard
-          title="Projeto de Elétrica"
-          vagas={10}
-          horas={40}
-          area="Tecnologia"
-          periodicidade="Semanal"
-          publicoAlvo="Alunos do ensino médio"
-          docenteResponsavel="Prof. João Silva"
-        >
-        </FinishedProjectCard>
-        <FinishedProjectCard
-          title="Projeto de Elétrica"
-          vagas={10}
-          horas={40}
-          area="Tecnologia"
-          periodicidade="Semanal"
-          publicoAlvo="Alunos do ensino médio"
-          docenteResponsavel="Prof. João Silva"
-        >
-        </FinishedProjectCard>
-        <FinishedProjectCard
-          title="Projeto de Elétrica"
-          vagas={10}
-          horas={40}
-          area="Tecnologia"
-          periodicidade="Semanal"
-          publicoAlvo="Alunos do ensino médio"
-          docenteResponsavel="Prof. João Silva"
-        >
-        </FinishedProjectCard>
-        <FinishedProjectCard
-          title="Projeto de Elétrica"
-          vagas={10}
-          horas={40}
-          area="Tecnologia"
-          periodicidade="Semanal"
-          publicoAlvo="Alunos do ensino médio"
-          docenteResponsavel="Prof. João Silva"
-        >
-        </FinishedProjectCard>
-        
-        
-
+      <MainContentWrapper columnContent onFilterSelect={handleFilterChange}>
+        {filteredProjects.map((project) => (
+          <FinishedProjectCard
+            key={project.project_id}
+            tema={project.project_theme}
+            areaDeAtuacao={project.project_area}
+            vagasDisponiveis={project.available_vacancies}
+            cargaHoraria={project.workload}
+            periodicidade={project.periodicity}
+            publicoAlvo={project.target_audience}
+            docenteResponsavel={project.responsible_teacher}
+          />
+        ))}
       </MainContentWrapper>
     </>
   );

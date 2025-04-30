@@ -11,7 +11,7 @@ import {
 } from "./styled";
 
 export default function FilterDropDown({ onSelect }) {
-  const options = ["Número de vagas", "Docentes", "Horas totais", "Área de atuação", "Público-alvo", "Tema"];
+  const options = ["Número de vagas", "Docente responsável", "Carga horária", "Área de atuação", "Tema", "Público-alvo"];
   const [isOpen, setIsOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState(options[0]);
   const dropdownRef = useRef(null);
