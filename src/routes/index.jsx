@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Provider } from "react-redux";
 import { PersistGate } from "redux-persist/lib/integration/react";
 import { store, persistor } from "../store";
+import RoleRoute from "./roleRoute";
 import PrivateRoute from "./privateRoute";
 
 import Home from "../pages/Home";
@@ -23,49 +24,48 @@ export default function MainRoute() {
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Navigate to="/login" />} />
-
-            {/* Páginas públicas */}
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<SignUp />} />
 
-            {/* Páginas privadas para Aluno */}
-            <Route element={<PrivateRoute requireStudent />}>
-              <Route element={<SidebarLayout />}>
-                <Route path="/home" element={<Home />} />
+            <Route element={<PrivateRoute />}>
+              {/* páginas que TODOS os usuários veem */}
+              <Route
+                element={
+                  <RoleRoute allowedRoles={["student", "admin", "teacher"]} />
+                }
+              >
+                <Route element={<SidebarLayout />}>
+                  <Route path="/home" element={<Home />} />
+                </Route>
+                <Route element={<MainLayout />}>
+                  <Route
+                    path="/project-submission"
+                    element={<ProjectSubmission />}
+                  />
+                  <Route
+                    path="/available-projects"
+                    element={<AvailableProjects />}
+                  />
+                </Route>
               </Route>
-              <Route element={<MainLayout />}>
-                <Route path="/project-submission" element={<ProjectSubmission />} />
-                <Route path="/available-projects" element={<AvailableProjects />} />
+
+              {/* páginas só de Admin e Teacher */}
+              <Route
+                element={<RoleRoute allowedRoles={["admin", "teacher"]} />}
+              >
+                <Route element={<MainLayout />}>
+                  <Route
+                    path="/project-proposals"
+                    element={<ProjectProposals />}
+                  />
+                  <Route
+                    path="/finished-projects"
+                    element={<FinishedProjects />}
+                  />
+                </Route>
               </Route>
             </Route>
 
-            {/* Páginas privadas para Admin */}
-            <Route element={<PrivateRoute requireAdmin />}>
-              <Route element={<SidebarLayout />}>
-                <Route path="/home" element={<Home />} />
-              </Route>
-              <Route element={<MainLayout />}>
-                <Route path="/project-submission" element={<ProjectSubmission />} />
-                <Route path="/available-projects" element={<AvailableProjects />} />
-                <Route path="/project-proposals" element={<ProjectProposals />} />
-                <Route path="/finished-projects" element={<FinishedProjects />} />
-              </Route>
-            </Route>
-
-            {/* Páginas privadas para Professor */}
-            <Route element={<PrivateRoute requireTeacher />}>
-              <Route element={<SidebarLayout />}>
-                <Route path="/home" element={<Home />} />
-              </Route>
-              <Route element={<MainLayout />}>
-                <Route path="/project-submission" element={<ProjectSubmission />} />
-                <Route path="/available-projects" element={<AvailableProjects />} />
-                <Route path="/project-proposals" element={<ProjectProposals />} />
-                <Route path="/finished-projects" element={<FinishedProjects />} />
-              </Route>
-            </Route>
-
-            {/* Página não encontrada */}
             <Route path="*" element={<Page404 />} />
           </Routes>
         </BrowserRouter>
