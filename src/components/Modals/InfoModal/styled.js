@@ -1,5 +1,5 @@
 import styled, { keyframes } from "styled-components";
-import { GeneralBackgroundDarkPurple, PrimaryTextGray, PrimaryWhite } from "../../../config/colors";
+import { BackgroundDarkPurple, PrimaryTextGray, PrimaryWhite } from "../../../config/colors";
 
 
 // Animações para entrada e saída do modal
@@ -47,7 +47,7 @@ export const ModalContainer = styled.div`
   z-index: 11000;
   width: fit-content;
   min-height: 168px;
-  background-color: ${GeneralBackgroundDarkPurple};
+  background-color: ${BackgroundDarkPurple};
   border-radius: 10px;
   border: 2px solid rgba(100, 4, 255, 0.1);
   gap: 14px;

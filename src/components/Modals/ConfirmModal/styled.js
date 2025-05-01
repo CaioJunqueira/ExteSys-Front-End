@@ -1,8 +1,9 @@
 import styled, { keyframes } from "styled-components";
 import {
-  popUpTextGray,
-  primaryBlack,
-  primaryWhite,
+  PrimaryWhite,
+  PrimaryTextGray,
+  CardDarkStroke,
+  BackgroundDarkPurple,
 } from "../../../config/colors";
 
 // Animações para entrada e saída do modal
@@ -50,11 +51,13 @@ export const ModalContainer = styled.div`
   z-index: 11000;
   width: 356px;
   min-height: 168px;
-  background-color: ${primaryWhite};
+  background-color: ${BackgroundDarkPurple};
   border-radius: 10px;
   gap: 14px;
   padding-top: 24px;
   animation: ${({ closing }) => (closing ? fadeOut : fadeIn)} 0.3s ease forwards;
+  font-family: "Manrope", sans-serif;
+  border: 2px solid ${CardDarkStroke};
 `;
 
 export const IconImage = styled.img`
@@ -73,8 +76,7 @@ export const TextContainer = styled.div`
 
 export const Title = styled.h1`
   display: flex;
-  font-family: "Inter", sans-serif;
-  color: ${primaryBlack};
+  color: ${PrimaryWhite};
   font-size: 17px;
   font-weight: 500;
   text-align: center;
@@ -82,8 +84,7 @@ export const Title = styled.h1`
 
 export const Text = styled.p`
   display: flex;
-  font-family: "Inter", sans-serif;
-  color: ${popUpTextGray};
+  color: ${PrimaryTextGray};
   font-size: 14px;
   font-weight: 400;
   text-align: center;
@@ -95,7 +96,7 @@ export const Footer = styled.div`
   justify-content: center;
   width: 100%;
   height: fit-content;
-  border-top: 1px solid #dadada;
+  border-top: 1px solid ${CardDarkStroke};
   padding: 17px 14px;
   gap: 16px;
 `

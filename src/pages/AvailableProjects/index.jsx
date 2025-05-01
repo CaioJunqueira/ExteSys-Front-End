@@ -5,64 +5,154 @@ import DeleteButton from "../../components/DeleteButton";
 import QuestionMarkIcon from "../../assets/question-mark-icon-white.svg";
 import EditProjectIcon from "../../assets/edit-icon-white.svg";
 import TrashCanIcon from "../../assets/trash-icon-red.svg";
+import PopUpEditProject from "../../components/PopUpEditProject";
+import InfoModal from "../../components/Modals/InfoModal";
+import ConfirmModal from "../../components/Modals/ConfirmModal";
 
 import { useSelector } from "react-redux";
+import { useState } from "react";
 import useFilteredProjects from "../../hooks/useFilteredProjects";
 
 export default function AvailableProjects() {
+  const [showEditProjectModal, setShowEditProjectModal] = useState(false);
+  const [showEditSuccess, setShowEditSuccess] = useState(false);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [projectToDelete, setProjectToDelete] = useState(null);
+  const [showInterestModal, setShowInterestModal] = useState(false);
+  const [projectToShowInterest, setProjectToShowInterest] = useState(null);
+
   const { role } = useSelector((state) => state.auth);
-  const {
-    filteredProjects,
-    handleFilterChange,
-  } = useFilteredProjects("disponível");
+  const { filteredProjects, handleFilterChange } =
+    useFilteredProjects("disponível");
+
+  const handleEditSuccess = () => {
+    closeEditProjectModal();
+    setShowEditSuccess(true);
+    setTimeout(() => setShowEditSuccess(false), 2500);
+  };
+
+  const openEditProjectModal = () => setShowEditProjectModal(true);
+  const closeEditProjectModal = () => setShowEditProjectModal(false);
+
+  const openDeleteModal = (project) => {
+    setProjectToDelete(project);
+    setShowDeleteModal(true);
+  };
+
+  const handleConfirmDelete = () => {
+    console.log("Excluir projeto com ID:", projectToDelete.project_id);
+    setShowDeleteModal(false);
+    setProjectToDelete(null);
+    // Aqui você pode remover da lista local ou recarregar os projetos
+  };
+
+  const handleCancelDelete = () => {
+    setShowDeleteModal(false);
+    setProjectToDelete(null);
+  };
+
+  const openInterestModal = (project) => {
+    setProjectToShowInterest(project);
+    setShowInterestModal(true);
+  };
+
+  const handleConfirmInterest = () => {
+    console.log("Demonstrou interesse pelo projeto ID:", projectToShowInterest.project_id);
+    setShowInterestModal(false);
+    setProjectToShowInterest(null);
+    // Aqui você pode fazer uma requisição POST para registrar o interesse
+  };
+
+  const handleCancelInterest = () => {
+    setShowInterestModal(false);
+    setProjectToShowInterest(null);
+  };
 
   return (
-    <MainContentWrapper onFilterSelect={handleFilterChange}>
-      {filteredProjects.map((project) => (
-        <ProjectCard
-          key={project.project_id}
-          tema={project.project_theme}
-          areaDeAtuacao={project.project_area}
-          vagasDisponiveis={project.available_vacancies}
-          cargaHoraria={project.workload}
-          periodicidade={project.periodicity}
-          publicoAlvo={project.target_audience}
-          docenteResponsavel={project.responsible_teacher}
-        >
-          {role === "student" && (
-            <PurpleButton
-              icon={QuestionMarkIcon}
-              width="270px"
-              height="38px"
-              fontSize="13px"
-            >
-              Demonstrar interesse
-            </PurpleButton>
-          )}
+    <>
+      {showDeleteModal && (
+        <ConfirmModal
+          title="Confirmar exclusão do projeto"
+          text="Tem certeza de que deseja excluir este projeto? Essa ação é permanente e não poderá ser desfeita."
+          onConfirm={handleConfirmDelete}
+          onCancel={handleCancelDelete}
+        />
+      )}
 
-          {(role === "teacher" || role === "admin") && (
-            <>
+      {showInterestModal && (
+        <ConfirmModal
+          title="Deseja demonstrar interesse neste projeto?"
+          text="Após confirmar, sua solicitação será enviada ao professor responsável."
+          onConfirm={handleConfirmInterest}
+          onCancel={handleCancelInterest}
+        />
+      )}
+
+      {showEditSuccess && (
+        <InfoModal
+          title="Dados do projeto atualizados com sucesso!"
+          closeModal={() => setShowEditSuccess(false)}
+          duration={2500}
+        />
+      )}
+
+      {showEditProjectModal && (
+        <PopUpEditProject
+          closeModal={closeEditProjectModal}
+          onSuccess={handleEditSuccess}
+        />
+      )}
+
+      <MainContentWrapper onFilterSelect={handleFilterChange}>
+        {filteredProjects.map((project) => (
+          <ProjectCard
+            key={project.project_id}
+            tema={project.project_theme}
+            areaDeAtuacao={project.project_area}
+            vagasDisponiveis={project.available_vacancies}
+            cargaHoraria={project.workload}
+            periodicidade={project.periodicity}
+            publicoAlvo={project.target_audience}
+            docenteResponsavel={project.responsible_teacher}
+          >
+            {role === "student" && (
               <PurpleButton
-                icon={EditProjectIcon}
+                icon={QuestionMarkIcon}
                 width="270px"
                 height="38px"
                 fontSize="13px"
+                onClick={() => openInterestModal(project)}
               >
-                Editar dados do projeto
+                Demonstrar interesse
               </PurpleButton>
+            )}
 
-              <DeleteButton
-                icon={TrashCanIcon}
-                width="270px"
-                height="38px"
-                fontSize="13px"
-              >
-                Excluir projeto
-              </DeleteButton>
-            </>
-          )}
-        </ProjectCard>
-      ))}
-    </MainContentWrapper>
+            {(role === "teacher" || role === "admin") && (
+              <>
+                <PurpleButton
+                  icon={EditProjectIcon}
+                  width="270px"
+                  height="38px"
+                  fontSize="13px"
+                  onClick={openEditProjectModal}
+                >
+                  Editar dados do projeto
+                </PurpleButton>
+
+                <DeleteButton
+                  icon={TrashCanIcon}
+                  width="270px"
+                  height="38px"
+                  fontSize="13px"
+                  onClick={() => openDeleteModal(project)}
+                >
+                  Excluir projeto
+                </DeleteButton>
+              </>
+            )}
+          </ProjectCard>
+        ))}
+      </MainContentWrapper>
+    </>
   );
 }

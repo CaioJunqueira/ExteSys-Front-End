@@ -4,24 +4,18 @@ import {
   ModalWrapper,
   ModalContainer,
   Header,
-  LeftContent,
-  IconContainer,
-  IconImage,
   Title,
-  RightContent,
-  CloseButton,
   MainContent,
   Footer,
   MainContentWrapper,
 } from "./styled";
-import BlueCloseIcon from "../../../assets/images/FlatCloseIconBlue.svg";
-import BlueButton from "../../BlueButton";
-import WhiteButton from "../../WhiteButton";
+
+import PurpleButton from "../../PurpleButton";
+import DeleteButton from "../../DeleteButton";
 
 import PropTypes from "prop-types";
 
 export default function FormModal({
-  icon,
   title,
   children,
   closeModal,
@@ -39,31 +33,28 @@ export default function FormModal({
   return (
     <ModalBackground>
       <ModalWrapper closing={closing}>
-        <ModalContainer >
+        <ModalContainer>
           <Header className="modal-header">
-            <LeftContent>
-              <IconContainer>{icon && <IconImage src={icon} />}</IconContainer>
-              <Title>{title}</Title>
-            </LeftContent>
-            <RightContent>
-              <CloseButton onClick={handleClose}>
-                <img className="close-icon" src={BlueCloseIcon} />
-              </CloseButton>
-            </RightContent>
+            <Title>{title}</Title>
           </Header>
           <MainContentWrapper className="modal-main-content-wrapper">
-            <MainContent className="modal-main-content" pannel={pannel} >{children}</MainContent>
+            <MainContent className="modal-main-content" pannel={pannel}>
+              {children}
+            </MainContent>
           </MainContentWrapper>
           <Footer className="modal-footer">
-            <WhiteButton
+            <DeleteButton
               width="189px"
               text="Cancelar"
               showText
               onClick={handleClose}
-            />
-            <BlueButton width="189px" onClick={onConfirm} loading={isLoading}>
+              purple
+            >
+              Cancelar
+            </DeleteButton>
+            <PurpleButton width="189px" onClick={onConfirm} loading={isLoading}>
               Confirmar
-            </BlueButton>
+            </PurpleButton>
           </Footer>
         </ModalContainer>
       </ModalWrapper>
@@ -72,7 +63,6 @@ export default function FormModal({
 }
 
 FormModal.propTypes = {
-  icon: PropTypes.string,
   title: PropTypes.string,
   children: PropTypes.node,
   closeModal: PropTypes.func,

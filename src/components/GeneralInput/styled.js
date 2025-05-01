@@ -15,7 +15,7 @@ export const InputGeneralStyle = styled.input`
     border: ${(props) => (props.error ? `2px solid ${PrimaryRed}` : `1px solid ${InputBorderGray}`)};
     background: transparent;
     width: ${props => props.width || '370px'};
-    height: 44px;
+    height: ${props => props.height || '44px'};
     outline: none;
     padding: 10px 14px;
     margin: ${props => props.margin || '0px'};

@@ -38,3 +38,4 @@ export const CardBoxShadow = "0px 4px 4px 0px rgba(0, 0, 0, 25%)";
 export const IconContainerBoxShadow =
   "box-shadow: inset 0px 1px 5.400000095367432px 2px rgba(0, 0, 0, 25%)";
 export const SideBarBoxShadow = "0px 8px 28px 0px rgba(1, 5, 17, 30%)";
+export const CardDarkStroke = "rgba(100, 4, 255, 0.1)"

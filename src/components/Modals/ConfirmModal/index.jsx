@@ -7,9 +7,9 @@ import {
   Text,
   Footer,
 } from "./styled";
-import WarningIcon from "../../../assets/images/icon-warning-orange.svg";
-import BlueButton from "../../BlueButton";
-import WhiteButton from "../../WhiteButton";
+import WarningIcon from "../../../assets/icon-warning-orange.svg";
+import PurpleButton from "../../PurpleButton";
+import DeleteButton from "../../DeleteButton";
 
 import { useState } from "react";
 import PropTypes from "prop-types";
@@ -37,15 +37,15 @@ export default function ConfirmModal({
           <Text>{text}</Text>
         </TextContainer>
         <Footer>
-          <WhiteButton
+          <DeleteButton
             width="149px"
-            text="Cancelar"
             showText
             onClick={handleCancel}
-          />
-          <BlueButton width="149px" onClick={onConfirm} loading={isLoading}>
+            purple
+          >Cancelar</DeleteButton>
+          <PurpleButton width="149px" onClick={onConfirm} loading={isLoading}>
             Confirmar
-          </BlueButton>
+          </PurpleButton>
         </Footer>
       </ModalContainer>
     </ModalBackground>

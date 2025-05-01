@@ -11,6 +11,7 @@ export default function GeneralInput({
   onChange,
   error,
   align,
+  height,
 }) {
   return (
     <InputContainer align={align}>
@@ -23,6 +24,7 @@ export default function GeneralInput({
         value={value}
         onChange={onChange}
         error={error}
+        height={height}
       />
     </InputContainer>
   );
@@ -38,4 +40,5 @@ GeneralInput.propTypes = {
   onChange: PropTypes.func,
   error: PropTypes.string,
   align: PropTypes.bool,
+  height: PropTypes.string,
 };

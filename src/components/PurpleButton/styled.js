@@ -29,7 +29,7 @@ export const PurpleButtonContainer = styled.button`
   font-weight: 600;
   width: ${(props) => props.width || "370px"};
   height: ${(props) => props.height || "44px"};
-  transition: background 0.2s, transform 0.2s;
+  transition: background 0.2s, transform 0.2s icon 0.2s;
   margin: ${(props) => props.margin || "0px"};
 
   &:hover {
