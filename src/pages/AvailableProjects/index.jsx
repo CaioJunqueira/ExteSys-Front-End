@@ -5,6 +5,7 @@ import DeleteButton from "../../components/DeleteButton";
 import QuestionMarkIcon from "../../assets/question-mark-icon-white.svg";
 import EditProjectIcon from "../../assets/edit-icon-white.svg";
 import TrashCanIcon from "../../assets/trash-icon-red.svg";
+import DoneIconPurple from "../../assets/done-icon-purple.svg";
 import PopUpEditProject from "../../components/PopUpEditProject";
 import InfoModal from "../../components/Modals/InfoModal";
 import ConfirmModal from "../../components/Modals/ConfirmModal";
@@ -24,6 +25,9 @@ export default function AvailableProjects() {
   const [projectToDelete, setProjectToDelete] = useState(null);
   const [showInterestModal, setShowInterestModal] = useState(false);
   const [projectToShowInterest, setProjectToShowInterest] = useState(null);
+  const [showFinishProjectModal, setShowFinishProjectModal] = useState(false);
+  const [projectToFinish, setProjectToFinish] = useState(null);
+  const [showFinishSuccess, setShowFinishSuccess] = useState(false);
 
   const dispatch = useDispatch();
   const { role } = useSelector((state) => state.auth);
@@ -33,7 +37,7 @@ export default function AvailableProjects() {
   const handleEditSuccess = () => {
     closeEditProjectModal();
     setShowEditSuccess(true);
-    reloadProjects(); // Recarrega os projetos após a edição
+    reloadProjects();
     setTimeout(() => setShowEditSuccess(false), 2500);
   };
 
@@ -42,6 +46,37 @@ export default function AvailableProjects() {
     setShowEditProjectModal(true);
   };
   const closeEditProjectModal = () => setShowEditProjectModal(false);
+
+  const openFinishModal = (project) => {
+    setProjectToFinish(project);
+    setShowFinishProjectModal(true);
+  };
+
+  const handleConfirmFinish = async () => {
+    try {
+      if (!projectToFinish) return;
+
+      const data = {
+        status: "finalizado",
+      };
+
+      await api.patch(`/projects/${projectToFinish.project_id}`, data);
+    } catch (error) {
+      if (error.response && error.response.status === 400) {
+        console.error("Erro ao finalizar o projeto:", error);
+      }
+    } finally {
+      setShowFinishProjectModal(false);
+      setProjectToFinish(null);
+      setShowFinishSuccess(true);
+      reloadProjects();
+    }
+  };
+
+  const handleCancelFinish = () => {
+    setShowFinishProjectModal(false);
+    setProjectToFinish(null);
+  };
 
   const openDeleteModal = (project) => {
     setProjectToDelete(project);
@@ -73,7 +108,7 @@ export default function AvailableProjects() {
     setShowInterestModal(true);
   };
 
-  const handleConfirmInterest = () => {
+  const handleConfirmInterest = async () => {
     console.log(
       "Demonstrou interesse pelo projeto ID:",
       projectToShowInterest.project_id
@@ -90,6 +125,22 @@ export default function AvailableProjects() {
 
   return (
     <>
+      {showEditSuccess && (
+        <InfoModal
+          title="Dados do projeto atualizados com sucesso!"
+          closeModal={() => setShowEditSuccess(false)}
+          duration={2500}
+        />
+      )}
+
+      {showFinishSuccess && (
+        <InfoModal
+          title="Projeto finalizado com sucesso!"
+          closeModal={() => setShowFinishSuccess(false)}
+          duration={2500}
+        />
+      )}
+
       {showDeleteSuccess && (
         <InfoModal
           title="Projeto excluido com sucesso!"
@@ -97,6 +148,23 @@ export default function AvailableProjects() {
           duration={2500}
         />
       )}
+
+      {showEditProjectModal && (
+        <PopUpEditProject
+          closeModal={closeEditProjectModal}
+          onSuccess={handleEditSuccess}
+        />
+      )}
+
+      {showFinishProjectModal && (
+        <ConfirmModal
+          title="Confirmar finalização do projeto"
+          text="Tem certeza de que deseja finalizar este projeto? Essa ação é permanente e não poderá ser desfeita."
+          onConfirm={handleConfirmFinish}
+          onCancel={handleCancelFinish}
+        />
+      )}
+
       {showDeleteModal && (
         <ConfirmModal
           title="Confirmar exclusão do projeto"
@@ -112,21 +180,6 @@ export default function AvailableProjects() {
           text="Após confirmar, sua solicitação será enviada ao professor responsável."
           onConfirm={handleConfirmInterest}
           onCancel={handleCancelInterest}
-        />
-      )}
-
-      {showEditSuccess && (
-        <InfoModal
-          title="Dados do projeto atualizados com sucesso!"
-          closeModal={() => setShowEditSuccess(false)}
-          duration={2500}
-        />
-      )}
-
-      {showEditProjectModal && (
-        <PopUpEditProject
-          closeModal={closeEditProjectModal}
-          onSuccess={handleEditSuccess}
         />
       )}
 
@@ -165,6 +218,18 @@ export default function AvailableProjects() {
                 >
                   Editar dados do projeto
                 </PurpleButton>
+
+                <DeleteButton
+                  icon={DoneIconPurple}
+                  width="270px"
+                  height="38px"
+                  fontSize="13px"
+                  purple
+                  border
+                  onClick={() => openFinishModal(project)}
+                >
+                  Definir como finalizado
+                </DeleteButton>
 
                 <DeleteButton
                   icon={TrashCanIcon}

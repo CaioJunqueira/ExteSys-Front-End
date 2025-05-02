@@ -26,7 +26,7 @@ export default function ProjectSubmission() {
   const [isLoading, setIsLoading] = useState(false);
   const [showModal, setShowModal] = useState(false);
 
-  const { role } = useSelector((state) => state.auth);
+  const { user, role } = useSelector((state) => state.auth);
 
   const handleCloseModal = () => setShowModal(false);
 
@@ -139,6 +139,8 @@ export default function ProjectSubmission() {
         workload,
         createdBy,
         status,
+        creatorName: user.name,
+        creatorEmail: user.email,
       };
 
       await api.post("/projects", data);
@@ -174,22 +176,22 @@ export default function ProjectSubmission() {
 
   return (
     <>
-{showModal && (
-  <InfoModal
-    title={
-      role === "student"
-        ? "Proposta enviada com sucesso!"
-        : "Projeto cadastrado com sucesso!"
-    }
-    text={
-      role === "student"
-        ? "Sua proposta será analisada por um professor. Você será notificado sobre a decisão."
-        : "Agora você pode acessar as informações do projeto normalmente."
-    }
-    closeModal={handleCloseModal}
-    duration={2500}
-  />
-)}
+      {showModal && (
+        <InfoModal
+          title={
+            role === "student"
+              ? "Proposta enviada com sucesso!"
+              : "Projeto cadastrado com sucesso!"
+          }
+          text={
+            role === "student"
+              ? "Sua proposta será analisada por um professor. Você será notificado sobre a decisão."
+              : "Agora você pode acessar as informações do projeto normalmente."
+          }
+          closeModal={handleCloseModal}
+          duration={2500}
+        />
+      )}
 
       <MainContentWrapper columnContent width="720px">
         <form action="submit" onSubmit={handleSubmit}>
@@ -352,7 +354,7 @@ export default function ProjectSubmission() {
               </GeneralErrorMessage>
             )}
             <PurpleButton type="submit" loading={isLoading}>
-              Cadastrar projeto
+              {role === "student" ? "Cadastrar proposta" : "Cadastrar projeto"}
             </PurpleButton>
           </SubmitContainer>
         </form>

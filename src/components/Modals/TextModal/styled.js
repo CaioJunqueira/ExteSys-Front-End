@@ -91,7 +91,9 @@ export const Text = styled.p`
 `;
 
 export const InputContainer = styled.div`
-
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 `
 
 export const Footer = styled.div`

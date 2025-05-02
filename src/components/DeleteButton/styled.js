@@ -33,6 +33,7 @@ export const DeleteButtonContainer = styled.button`
 
   &:hover {
     transform: scale(1.01);
+    background-color: ${(props) => (props.border ? `none` : "#12002A")};
   }
 `;
 

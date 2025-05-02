@@ -11,16 +11,21 @@ import { useState } from "react";
 import useFilteredProjects from "../../hooks/useFilteredProjects";
 import TextModal from "../../components/Modals/TextModal";
 import api from "../../services/axios";
+import { useDispatch } from "react-redux";
+import { setSelectedProject } from "../../store/slices/projectSlice";
 
 export default function ProjectProposals() {
   const { filteredProjects, handleFilterChange, reloadProjects } =
     useFilteredProjects("proposta");
 
+  const dispatch = useDispatch();
+
   const [showApproveModal, setShowApproveModal] = useState(false);
   const [showRejectModal, setShowRejectModal] = useState(false);
   const [projectToHandle, setProjectToHandle] = useState(null);
-  const [showAprovalSuccess, setShowAprovalSuccess] = useState(false);
-  const [showAprovalError, setShowAprovalError] = useState(false);
+  const [showApprovalSuccess, setShowApprovalSuccess] = useState(false);
+  const [showApprovalError, setShowApprovalError] = useState(false);
+  const [showRejectionSuccess, setShowRejectionSuccess] = useState(false);
 
   const openApproveModal = (project) => {
     setProjectToHandle(project);
@@ -28,7 +33,7 @@ export default function ProjectProposals() {
   };
 
   const openRejectModal = (project) => {
-    setProjectToHandle(project);
+    dispatch(setSelectedProject(project));
     setShowRejectModal(true);
   };
 
@@ -36,28 +41,28 @@ export default function ProjectProposals() {
     try {
       if (!projectToHandle) return;
 
-      const data = {
-        status: "disponível",
-      };
-
-      await api.patch(`/projects/${projectToHandle.project_id}`, data);
+      await api.patch(`/projects/${projectToHandle.project_id}/approve`, {
+        creatorName: projectToHandle.creatorName,
+        creatorEmail: projectToHandle.creatorEmail,
+        project_theme: projectToHandle.project_theme,
+      });
     } catch (error) {
       if (error.response && error.response.status === 400) {
-        setShowAprovalError(true);
+        setShowApprovalError(true);
       }
     } finally {
       setShowApproveModal(false);
       setProjectToHandle(null);
-      setShowAprovalSuccess(true);
-      reloadProjects()
+      setShowApprovalSuccess(true);
+      reloadProjects();
     }
   };
 
   const handleConfirmReject = () => {
-    console.log("Projeto reprovado:", projectToHandle.project_id);
     setShowRejectModal(false);
+    setShowRejectionSuccess(true);
     setProjectToHandle(null);
-    // Aqui você pode fazer uma requisição para rejeitar o projeto
+    reloadProjects();
   };
 
   const handleCancel = () => {
@@ -68,21 +73,30 @@ export default function ProjectProposals() {
 
   return (
     <>
-      {showAprovalSuccess && (
+      {showApprovalSuccess && (
         <InfoModal
           title="Proposta de projeto aprovada com sucesso!"
           text="O projeto agora está disponível para os alunos."
-          closeModal={() => setShowAprovalSuccess(false)}
+          closeModal={() => setShowApprovalSuccess(false)}
           duration={2500}
         />
       )}
 
-      {showAprovalError && (
+      {showRejectionSuccess && (
+        <InfoModal
+          title="Proposta de projeto reprovada com sucesso!"
+          text="O aluno receberá um e-mail com o feedback."
+          closeModal={() => setShowRejectionSuccess(false)}
+          duration={2500}
+        />
+      )}
+
+      {showApprovalError && (
         <InfoModal
           title="Erro ao aprovar projeto!"
           text="Tente novamente mais tarde."
           error
-          closeModal={() => setShowAprovalError(false)}
+          closeModal={() => setShowApprovalError(false)}
           duration={2500}
         />
       )}

@@ -175,7 +175,7 @@ export default function PopUpEditProject({ closeModal, onSuccess }) {
         isLoading={isLoading}
       >
         <MainContent>
-          <form onSubmit={handleSubmit} className="form-activity-popup">
+          <form onSubmit={handleSubmit} className="form-project-popup">
             <FormContainer>
               <InputContainer>
                 <GeneralInput
