@@ -141,6 +141,7 @@ export default function ProjectSubmission() {
         status,
         creatorName: user.name,
         creatorEmail: user.email,
+        responsibleTeacherEmail: role === "student" ? undefined : user.email,
       };
 
       await api.post("/projects", data);

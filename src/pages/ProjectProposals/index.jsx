@@ -13,10 +13,15 @@ import TextModal from "../../components/Modals/TextModal";
 import api from "../../services/axios";
 import { useDispatch } from "react-redux";
 import { setSelectedProject } from "../../store/slices/projectSlice";
+import { useSelector } from "react-redux";
+
 
 export default function ProjectProposals() {
   const { filteredProjects, handleFilterChange, reloadProjects } =
     useFilteredProjects("proposta");
+
+  const { user } = useSelector((state) => state.auth);
+
 
   const dispatch = useDispatch();
 
@@ -46,6 +51,10 @@ export default function ProjectProposals() {
         creatorEmail: projectToHandle.creatorEmail,
         project_theme: projectToHandle.project_theme,
       });
+
+      await api.patch(`/projects/${projectToHandle.project_id}`, {
+        responsibleTeacherEmail: user.email,
+      })
     } catch (error) {
       if (error.response && error.response.status === 400) {
         setShowApprovalError(true);
@@ -104,7 +113,7 @@ export default function ProjectProposals() {
       {showApproveModal && (
         <ConfirmModal
           title="Confirmar aprovação"
-          text="Tem certeza de que deseja aprovar esta proposta de projeto? Isso tornará o projeto disponível para os alunos."
+          text="Tem certeza de que deseja aprovar esta proposta de projeto? Isso o tornará responsável pelo projeto, e ele ficará disponível para todos os alunos."
           onConfirm={handleConfirmApprove}
           onCancel={handleCancel}
         />

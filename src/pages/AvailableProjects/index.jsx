@@ -28,9 +28,11 @@ export default function AvailableProjects() {
   const [showFinishProjectModal, setShowFinishProjectModal] = useState(false);
   const [projectToFinish, setProjectToFinish] = useState(null);
   const [showFinishSuccess, setShowFinishSuccess] = useState(false);
+  const [showInterestSuccess, setShowInterestSuccess] = useState(false);
 
   const dispatch = useDispatch();
-  const { role } = useSelector((state) => state.auth);
+  const { role, user } = useSelector((state) => state.auth);
+
   const { filteredProjects, handleFilterChange, reloadProjects } =
     useFilteredProjects("disponível");
 
@@ -109,13 +111,20 @@ export default function AvailableProjects() {
   };
 
   const handleConfirmInterest = async () => {
-    console.log(
-      "Demonstrou interesse pelo projeto ID:",
-      projectToShowInterest.project_id
-    );
-    setShowInterestModal(false);
-    setProjectToShowInterest(null);
-    // Aqui você pode fazer uma requisição POST para registrar o interesse
+    try {
+      console.log(
+        `O Aluno ${user.name}, com email: ${user.email} demonstrou interesse pelo projeto: ${projectToShowInterest.project_id}`);
+      await api.post(`/projects/${projectToShowInterest.project_id}/interest`, {
+        name: user.name,
+        email: user.email,
+      });
+      setShowInterestModal(false);
+      setProjectToShowInterest(null);
+      setShowInterestSuccess(true);
+      setTimeout(() => setShowInterestSuccess(false), 2500);
+    } catch (err) {
+      console.error("Erro ao demonstrar interesse:", err);
+    }
   };
 
   const handleCancelInterest = () => {
@@ -125,6 +134,15 @@ export default function AvailableProjects() {
 
   return (
     <>
+      {showInterestSuccess && (
+        <InfoModal
+          title="Interesse enviado com sucesso!"
+          text="O professor responsável receberá seu e‑mail em breve."
+          closeModal={() => setShowInterestSuccess(false)}
+          duration={2500}
+        />
+      )}
+
       {showEditSuccess && (
         <InfoModal
           title="Dados do projeto atualizados com sucesso!"
