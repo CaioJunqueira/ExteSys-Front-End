@@ -7,6 +7,7 @@ export default function FinishedProjects() {
   const {
     filteredProjects,
     handleFilterChange,
+    reloadProjects,
   } = useFilteredProjects("finalizado");
 
   return (

@@ -2,9 +2,8 @@
 <g filter="url(#filter0_d_234_750)">
 <rect x="8.5" y="4" width="48" height="48" rx="24" fill="#FF7E00" shape-rendering="crispEdges"/>
 <rect x="8.5" y="4" width="48" height="48" rx="24" stroke="#FF962D" stroke-width="8" shape-rendering="crispEdges"/>
-<path d="M43.5 28C43.5 34.0751 38.5751 39 32.5 39C26.4249 39 21.5 34.0751 21.5 28C21.5 21.9249 26.4249 17 32.5 17C38.5751 17 43.5 21.9249 43.5 28ZM23.5676 28C23.5676 32.9332 27.5668 36.9324 32.5 36.9324C37.4332 36.9324 41.4324 32.9332 41.4324 28C41.4324 23.0668 37.4332 19.0676 32.5 19.0676C27.5668 19.0676 23.5676 23.0668 23.5676 28Z" fill="#CB6500"/>
-<rect x="31.5" y="24" width="2" height="11" rx="1" fill="#CB6500"/>
-<rect x="31.5" y="21" width="2" height="2" rx="1" fill="#CB6500"/>
+<path d="M35.0869 34.0019C35.0383 35.1192 34.1184 36 33 36V36V36C31.875 36 30.9431 35.1269 30.8698 34.0042L29.7138 16.2783C29.598 14.5033 31.0065 13 32.7853 13V13C34.5377 13 35.9365 14.461 35.8604 16.2117L35.0869 34.0019Z" fill="#CB6500"/>
+<rect x="36" y="43" width="6" height="6" rx="3" transform="rotate(-180 36 43)" fill="#CB6500"/>
 </g>
 <defs>
 <filter id="filter0_d_234_750" x="0.5" y="0" width="64" height="64" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">

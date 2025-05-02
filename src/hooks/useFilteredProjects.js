@@ -17,17 +17,17 @@ export default function useFilteredProjects(status) {
   const [filteredProjects, setFilteredProjects] = useState([]);
   const [filterOption, setFilterOption] = useState("Número de vagas");
 
-  useEffect(() => {
-    async function fetchProjects() {
-      try {
-        const response = await api.get(`/projects?status=${status}`);
-        setProjects(response.data);
-        setFilteredProjects(response.data);
-      } catch (error) {
-        console.error("Erro ao buscar projetos:", error);
-      }
+  const fetchProjects = async () => {
+    try {
+      const response = await api.get(`/projects?status=${status}`);
+      setProjects(response.data);
+      setFilteredProjects(response.data);
+    } catch (error) {
+      console.error("Erro ao buscar projetos:", error);
     }
+  };
 
+  useEffect(() => {
     fetchProjects();
   }, [status]);
 
@@ -47,5 +47,6 @@ export default function useFilteredProjects(status) {
     filteredProjects,
     filterOption,
     handleFilterChange,
+    reloadProjects: fetchProjects, // ✅ adiciona aqui
   };
 }

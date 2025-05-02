@@ -4,12 +4,11 @@ import GeneralErrorMessage from "../GeneralErrorMessage";
 import ErrorMessage from "../ErrorMessage";
 import InputContainer from "../InputContainer";
 
-
 import FormModal from "../Modals/FormModal";
 import PropTypes from "prop-types";
 import { useState, useEffect } from "react";
 import api from "../../services/axios";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 
 export default function PopUpEditProject({ closeModal, onSuccess }) {
   const [projectTheme, setProjectTheme] = useState("");
@@ -23,6 +22,8 @@ export default function PopUpEditProject({ closeModal, onSuccess }) {
   const [serverError, setServerError] = useState("");
   const [errors, setErrors] = useState({});
   const [isLoading, setIsLoading] = useState(false);
+
+  const selectedProject = useSelector((state) => state.project.selectedProject);
 
   const validateForm = () => {
     let formErrors = {};
@@ -67,9 +68,9 @@ export default function PopUpEditProject({ closeModal, onSuccess }) {
       formErrors.responsibleTeacher =
         "Docente responsável não pode estar vazio.";
       formIsValid = false;
-    } else if (!/^[a-zA-ZÀ-ÖØ-öø-ÿ\s]+$/.test(responsibleTeacher)) {
+    } else if (!/^[a-zA-ZÀ-ÖØ-öø-ÿ\s.]+$/.test(responsibleTeacher)) {
       formErrors.responsibleTeacher =
-        "Docente responsável deve conter apenas letras e espaços.";
+        "Docente responsável deve conter apenas letras, espaços e pontos.";
       formIsValid = false;
     }
 
@@ -84,22 +85,21 @@ export default function PopUpEditProject({ closeModal, onSuccess }) {
     }
 
     // Validação das Vagas Disponíveis
-    if (!availableVacancies?.trim()) {
+    if (!String(availableVacancies).trim()) {
       formErrors.availableVacancies = "Número de vagas não pode estar vazio.";
       formIsValid = false;
-    } else if (!/^\d+$/.test(availableVacancies)) {
+    } else if (!/^\d+$/.test(String(availableVacancies))) {
       formErrors.availableVacancies =
         "Número de vagas deve conter apenas números.";
       formIsValid = false;
     }
 
     // Validação da Carga Horária
-    if (!workload?.trim()) {
+    if (!String(workload).trim()) {
       formErrors.workload = "Carga horária não pode estar vazia.";
       formIsValid = false;
-    } else if (!/^\d+h?$/.test(workload)) {
-      formErrors.workload =
-        "Carga horária deve conter apenas números seguidos de 'h', ex: 120h.";
+    } else if (!/^\d+$/.test(String(workload))) {
+      formErrors.workload = "Carga horária deve conter apenas números.";
       formIsValid = false;
     }
 
@@ -107,13 +107,17 @@ export default function PopUpEditProject({ closeModal, onSuccess }) {
     return formIsValid;
   };
 
-  const dispatch = useDispatch();
-
   useEffect(() => {
-    if (status === "idle") {
-      dispatch(fetchEventData());
+    if (selectedProject) {
+      setProjectTheme(selectedProject.project_theme);
+      setProjectArea(selectedProject.project_area);
+      setTargetAudience(selectedProject.target_audience);
+      setResponsibleTeacher(selectedProject.responsible_teacher);
+      setPeriodicity(selectedProject.periodicity);
+      setAvailableVacancies(selectedProject.available_vacancies);
+      setWorkload(selectedProject.workload);
     }
-  }, [status, dispatch]);
+  }, [selectedProject]);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -121,10 +125,7 @@ export default function PopUpEditProject({ closeModal, onSuccess }) {
 
     setIsLoading(true);
 
-
     try {
-
-
       // Função utilitária para capitalizar a primeira letra
       const capitalizeFirstLetter = (string) => {
         if (!string) return "";
@@ -141,8 +142,7 @@ export default function PopUpEditProject({ closeModal, onSuccess }) {
         workload,
       };
 
-
-      await api.put(`/projects/${data}`, data); //passar id do projeto aqui
+      await api.put(`/projects/${selectedProject.project_id}`, data);
       setErrors({});
       onSuccess();
       closeModal();

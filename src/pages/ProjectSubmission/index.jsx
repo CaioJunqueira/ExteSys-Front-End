@@ -73,9 +73,9 @@ export default function ProjectSubmission() {
       formErrors.responsibleTeacher =
         "Docente responsável não pode estar vazio.";
       formIsValid = false;
-    } else if (!/^[a-zA-ZÀ-ÖØ-öø-ÿ\s]+$/.test(responsibleTeacher)) {
+    } else if (!/^[a-zA-ZÀ-ÖØ-öø-ÿ\s.]+$/.test(responsibleTeacher)) {
       formErrors.responsibleTeacher =
-        "Docente responsável deve conter apenas letras e espaços.";
+        "Docente responsável deve conter apenas letras, espaços e pontos.";
       formIsValid = false;
     }
 
@@ -90,22 +90,21 @@ export default function ProjectSubmission() {
     }
 
     // Validação das Vagas Disponíveis
-    if (!availableVacancies?.trim()) {
+    if (!String(availableVacancies).trim()) {
       formErrors.availableVacancies = "Número de vagas não pode estar vazio.";
       formIsValid = false;
-    } else if (!/^\d+$/.test(availableVacancies)) {
+    } else if (!/^\d+$/.test(String(availableVacancies))) {
       formErrors.availableVacancies =
         "Número de vagas deve conter apenas números.";
       formIsValid = false;
     }
 
     // Validação da Carga Horária
-    if (!workload?.trim()) {
+    if (!String(workload).trim()) {
       formErrors.workload = "Carga horária não pode estar vazia.";
       formIsValid = false;
-    } else if (!/^\d+h?$/.test(workload)) {
-      formErrors.workload =
-        "Carga horária deve conter apenas números seguidos de 'h', ex: 120h.";
+    } else if (!/^\d+$/.test(String(workload))) {
+      formErrors.workload = "Carga horária deve conter apenas números.";
       formIsValid = false;
     }
 
@@ -175,14 +174,23 @@ export default function ProjectSubmission() {
 
   return (
     <>
-      {showModal && (
-        <InfoModal
-          title="Projeto cadastrado com sucesso!"
-          text="Agora você pode acessar as informações do projeto normalmente."
-          closeModal={handleCloseModal}
-          duration={1500}
-        />
-      )}
+{showModal && (
+  <InfoModal
+    title={
+      role === "student"
+        ? "Proposta enviada com sucesso!"
+        : "Projeto cadastrado com sucesso!"
+    }
+    text={
+      role === "student"
+        ? "Sua proposta será analisada por um professor. Você será notificado sobre a decisão."
+        : "Agora você pode acessar as informações do projeto normalmente."
+    }
+    closeModal={handleCloseModal}
+    duration={2500}
+  />
+)}
+
       <MainContentWrapper columnContent width="720px">
         <form action="submit" onSubmit={handleSubmit}>
           <SubmitContainer>

@@ -42,6 +42,7 @@ export default function ConfirmModal({
             showText
             onClick={handleCancel}
             purple
+            border
           >Cancelar</DeleteButton>
           <PurpleButton width="149px" onClick={onConfirm} loading={isLoading}>
             Confirmar

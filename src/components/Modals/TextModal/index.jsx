@@ -46,7 +46,13 @@ export default function TextModal({
           />
         </InputContainer>
         <Footer>
-          <DeleteButton width="149px" showText onClick={handleCancel} purple>
+          <DeleteButton
+            width="149px"
+            showText
+            onClick={handleCancel}
+            purple
+            border
+          >
             Cancelar
           </DeleteButton>
           <PurpleButton width="149px" onClick={onConfirm} loading={isLoading}>

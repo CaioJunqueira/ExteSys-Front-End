@@ -49,6 +49,7 @@ export default function FormModal({
               showText
               onClick={handleClose}
               purple
+              border
             >
               Cancelar
             </DeleteButton>

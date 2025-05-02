@@ -19,7 +19,7 @@ export const DeleteButtonContainer = styled.button`
   display: flex;
   align-items: center;
   justify-content: center;
-  border: none;
+  border: ${(props) => (props.border ? `1px solid ${SecondaryPurple}` : "none")};
   cursor: ${({ $loading }) => ($loading ? "wait" : "pointer")};
   border-radius: 8px;
   background: transparent;

@@ -17,6 +17,7 @@ export default function DeleteButton({
   loading,
   icon,
   purple = false,
+  border = false,
 }) {
   return (
     <DeleteButtonContainer
@@ -28,6 +29,7 @@ export default function DeleteButton({
       onClick={onClick}
       $loading={loading}
       purple={purple}
+      border={border}
     >
       {loading ? (
         <>
@@ -57,4 +59,5 @@ DeleteButton.propTypes = {
   loading: PropTypes.bool,
   icon: PropTypes.string,
   purple: PropTypes.bool,
+  border: PropTypes.bool,
 };

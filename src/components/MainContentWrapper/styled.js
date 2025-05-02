@@ -37,19 +37,14 @@ export const Title = styled.h1`
 `;
 
 export const ChildrenWrapper = styled.div`
-  display: ${(props) => (props.column ? "flex" : "grid")};
+  display: ${(props) => (props.column ? "flex" : "flex")};
   gap: ${(props) => (props.column ? "0.5rem" : "1rem")};
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-  grid-auto-rows: ${(props) =>
-    props.role === "student" ? "minmax(290px, auto)" : "minmax(333px, auto)"};
+  flex-wrap: wrap;
+  justify-content: ${(props) => (props.column ? "flex-start" : "")};
   flex-direction: ${(props) => (props.column ? "column" : "row")};
-  padding-right: ${(props) => (props.column ? "7px" : "")};
-  align-items: center;
-  place-items: center;
   width: 100%;
+  padding: ${(props) => (props.column ? "0 7px 0 0" : "0 0 0 60px")};
   overflow-y: auto;
-  flex: 1 1 auto;
-  min-height: 0;
 
   &::-webkit-scrollbar {
     width: 6px;

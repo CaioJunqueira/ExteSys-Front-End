@@ -3,16 +3,18 @@ import { persistStore, persistReducer } from 'redux-persist';
 import storage from 'redux-persist/lib/storage';
 
 import authReducer from './slices/authSlice';
+import projectReducer from './slices/projectSlice';
 
 // Configuração do redux-persist
 const persistConfig = {
     key: "root",
     storage,
-    whitelist: ["auth"], // Lista de slices a serem persistidas
+    whitelist: ["auth", "project"], // Lista de slices a serem persistidas
   };
   
   const rootReducer = combineReducers({
     auth: authReducer,
+    project: projectReducer,
   });
   
   const persistedReducer = persistReducer(persistConfig, rootReducer);

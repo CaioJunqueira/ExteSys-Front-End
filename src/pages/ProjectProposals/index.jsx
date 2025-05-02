@@ -5,18 +5,22 @@ import DoneIconWhite from "../../assets/done-icon-white.svg";
 import DeleteButton from "../../components/DeleteButton";
 import CloseIconPurple from "../../assets/close-icon-purple.svg";
 import ConfirmModal from "../../components/Modals/ConfirmModal";
+import InfoModal from "../../components/Modals/InfoModal";
 
 import { useState } from "react";
 import useFilteredProjects from "../../hooks/useFilteredProjects";
 import TextModal from "../../components/Modals/TextModal";
+import api from "../../services/axios";
 
 export default function ProjectProposals() {
-  const { filteredProjects, handleFilterChange } =
+  const { filteredProjects, handleFilterChange, reloadProjects } =
     useFilteredProjects("proposta");
 
   const [showApproveModal, setShowApproveModal] = useState(false);
   const [showRejectModal, setShowRejectModal] = useState(false);
   const [projectToHandle, setProjectToHandle] = useState(null);
+  const [showAprovalSuccess, setShowAprovalSuccess] = useState(false);
+  const [showAprovalError, setShowAprovalError] = useState(false);
 
   const openApproveModal = (project) => {
     setProjectToHandle(project);
@@ -28,11 +32,25 @@ export default function ProjectProposals() {
     setShowRejectModal(true);
   };
 
-  const handleConfirmApprove = () => {
-    console.log("Projeto aprovado:", projectToHandle.project_id);
-    setShowApproveModal(false);
-    setProjectToHandle(null);
-    // Aqui você pode fazer uma requisição para atualizar o status do projeto
+  const handleConfirmApprove = async () => {
+    try {
+      if (!projectToHandle) return;
+
+      const data = {
+        status: "disponível",
+      };
+
+      await api.patch(`/projects/${projectToHandle.project_id}`, data);
+    } catch (error) {
+      if (error.response && error.response.status === 400) {
+        setShowAprovalError(true);
+      }
+    } finally {
+      setShowApproveModal(false);
+      setProjectToHandle(null);
+      setShowAprovalSuccess(true);
+      reloadProjects()
+    }
   };
 
   const handleConfirmReject = () => {
@@ -50,6 +68,25 @@ export default function ProjectProposals() {
 
   return (
     <>
+      {showAprovalSuccess && (
+        <InfoModal
+          title="Proposta de projeto aprovada com sucesso!"
+          text="O projeto agora está disponível para os alunos."
+          closeModal={() => setShowAprovalSuccess(false)}
+          duration={2500}
+        />
+      )}
+
+      {showAprovalError && (
+        <InfoModal
+          title="Erro ao aprovar projeto!"
+          text="Tente novamente mais tarde."
+          error
+          closeModal={() => setShowAprovalError(false)}
+          duration={2500}
+        />
+      )}
+
       {showApproveModal && (
         <ConfirmModal
           title="Confirmar aprovação"
