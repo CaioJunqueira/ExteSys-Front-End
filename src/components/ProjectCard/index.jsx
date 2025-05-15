@@ -1,3 +1,4 @@
+import DescriptionButton from "../DescriptionButton";
 import {
   CardWrapper,
   ProjectInfo,
@@ -17,6 +18,7 @@ export default function ProjectCard({
   publicoAlvo,
   docenteResponsavel,
   children,
+  onViewDescription,
 }) {
   return (
     <CardWrapper>
@@ -27,7 +29,8 @@ export default function ProjectCard({
             Área de atuação: <span className="infos-text">{areaDeAtuacao}</span>
           </Row>
           <Row>
-            Vagas disponíveis: <span className="infos-text">{vagasDisponiveis}</span>
+            Vagas disponíveis:{" "}
+            <span className="infos-text">{vagasDisponiveis}</span>
           </Row>
           <Row>
             Carga horária: <span className="infos-text">{cargaHoraria}</span>
@@ -43,6 +46,7 @@ export default function ProjectCard({
             <span className="infos-text">{docenteResponsavel}</span>
           </Row>
         </InfosContainer>
+        <DescriptionButton onClick={onViewDescription}/>
       </ProjectInfo>
       <ButtonFooter>{children}</ButtonFooter>
     </CardWrapper>
@@ -58,4 +62,5 @@ ProjectCard.propTypes = {
   publicoAlvo: PropTypes.string.isRequired,
   docenteResponsavel: PropTypes.string.isRequired,
   children: PropTypes.node,
+  onViewDescription: PropTypes.func.isRequired,
 };

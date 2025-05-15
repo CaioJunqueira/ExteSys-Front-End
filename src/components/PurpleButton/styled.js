@@ -45,9 +45,7 @@ export const IconImage = styled.img`
 
 export const SpinnerContainer = styled.div`
   display: flex;
-  position: absolute;
-  width: 80%;
-  transform: translate(85%, 0%);
+  padding-left: 20px;
 `;
 
 export const Spinner = styled.div`

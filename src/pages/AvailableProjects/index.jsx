@@ -16,6 +16,7 @@ import useFilteredProjects from "../../hooks/useFilteredProjects";
 import { useDispatch } from "react-redux";
 import { setSelectedProject } from "../../store/slices/projectSlice";
 import api from "../../services/axios";
+import DescriptionModal from "../../components/Modals/DescriptionModal";
 
 export default function AvailableProjects() {
   const [showEditProjectModal, setShowEditProjectModal] = useState(false);
@@ -29,12 +30,25 @@ export default function AvailableProjects() {
   const [projectToFinish, setProjectToFinish] = useState(null);
   const [showFinishSuccess, setShowFinishSuccess] = useState(false);
   const [showInterestSuccess, setShowInterestSuccess] = useState(false);
+  const [isConfirmLoading, setIsConfirmLoading] = useState(false);
+  const [showDescriptionModal, setShowDescriptionModal] = useState(false);
+  const [projectToDescribe, setProjectToDescribe] = useState(null);
 
   const dispatch = useDispatch();
   const { role, user } = useSelector((state) => state.auth);
 
   const { filteredProjects, handleFilterChange, reloadProjects } =
     useFilteredProjects("disponível");
+
+  const openDescriptionModal = (project) => {
+    setProjectToDescribe(project);
+    setShowDescriptionModal(true);
+  };
+
+  const closeDescriptionModal = () => {
+    setProjectToDescribe(null);
+    setShowDescriptionModal(false);
+  };
 
   const handleEditSuccess = () => {
     closeEditProjectModal();
@@ -55,9 +69,10 @@ export default function AvailableProjects() {
   };
 
   const handleConfirmFinish = async () => {
-    try {
-      if (!projectToFinish) return;
+    if (!projectToFinish) return;
 
+    setIsConfirmLoading(true);
+    try {
       const data = {
         status: "finalizado",
       };
@@ -70,6 +85,7 @@ export default function AvailableProjects() {
     } finally {
       setShowFinishProjectModal(false);
       setProjectToFinish(null);
+      setIsConfirmLoading(false);
       setShowFinishSuccess(true);
       reloadProjects();
     }
@@ -88,6 +104,8 @@ export default function AvailableProjects() {
   const handleConfirmDelete = async () => {
     if (!projectToDelete) return;
 
+    setIsConfirmLoading(true);
+
     try {
       await api.delete(`/projects/removeOne/${projectToDelete.project_id}`);
       reloadProjects();
@@ -97,6 +115,7 @@ export default function AvailableProjects() {
       setShowDeleteModal(false);
       setProjectToDelete(null);
       setShowDeleteSuccess(true);
+      setIsConfirmLoading(false);
     }
   };
 
@@ -111,19 +130,25 @@ export default function AvailableProjects() {
   };
 
   const handleConfirmInterest = async () => {
+    if (!projectToShowInterest) return;
+
+    setIsConfirmLoading(true);
     try {
       console.log(
-        `O Aluno ${user.name}, com email: ${user.email} demonstrou interesse pelo projeto: ${projectToShowInterest.project_id}`);
+        `O Aluno ${user.name}, com email: ${user.email} demonstrou interesse pelo projeto: ${projectToShowInterest.project_id}`
+      );
       await api.post(`/projects/${projectToShowInterest.project_id}/interest`, {
         name: user.name,
         email: user.email,
       });
-      setShowInterestModal(false);
-      setProjectToShowInterest(null);
-      setShowInterestSuccess(true);
-      setTimeout(() => setShowInterestSuccess(false), 2500);
     } catch (err) {
       console.error("Erro ao demonstrar interesse:", err);
+    } finally {
+      setShowInterestSuccess(true);
+      setProjectToShowInterest(null);
+      setIsConfirmLoading(false);
+      setShowInterestModal(false);
+      setTimeout(() => setShowInterestSuccess(false), 2500);
     }
   };
 
@@ -167,6 +192,12 @@ export default function AvailableProjects() {
         />
       )}
 
+      {showDescriptionModal && projectToDescribe && (
+        <DescriptionModal closeModal={closeDescriptionModal}>
+          {projectToDescribe.description}
+        </DescriptionModal>
+      )}
+
       {showEditProjectModal && (
         <PopUpEditProject
           closeModal={closeEditProjectModal}
@@ -180,6 +211,7 @@ export default function AvailableProjects() {
           text="Tem certeza de que deseja finalizar este projeto? Essa ação é permanente e não poderá ser desfeita."
           onConfirm={handleConfirmFinish}
           onCancel={handleCancelFinish}
+          isLoading={isConfirmLoading}
         />
       )}
 
@@ -189,6 +221,7 @@ export default function AvailableProjects() {
           text="Tem certeza de que deseja excluir este projeto? Essa ação é permanente e não poderá ser desfeita."
           onConfirm={handleConfirmDelete}
           onCancel={handleCancelDelete}
+          isLoading={isConfirmLoading}
         />
       )}
 
@@ -198,6 +231,7 @@ export default function AvailableProjects() {
           text="Após confirmar, sua solicitação será enviada ao professor responsável."
           onConfirm={handleConfirmInterest}
           onCancel={handleCancelInterest}
+          isLoading={isConfirmLoading}
         />
       )}
 
@@ -212,6 +246,7 @@ export default function AvailableProjects() {
             periodicidade={project.periodicity}
             publicoAlvo={project.target_audience}
             docenteResponsavel={project.responsible_teacher}
+            onViewDescription={() => openDescriptionModal(project)}
           >
             {role === "student" && (
               <PurpleButton

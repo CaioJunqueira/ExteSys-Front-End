@@ -172,9 +172,7 @@ export default function Login() {
                 )}
               </InputContainer>
 
-              <PasswordContainer>
-                <ForgotPassword>Esqueceu a senha?</ForgotPassword>
-              </PasswordContainer>
+              <PasswordContainer></PasswordContainer>
 
               {serverError && (
                 <GeneralErrorMessage onClose={handleErrorClose}>

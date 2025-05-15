@@ -39,7 +39,7 @@ export const Title = styled.h1`
 export const ChildrenWrapper = styled.div`
   display: ${(props) => (props.column ? "flex" : "flex")};
   gap: ${(props) => (props.column ? "0.5rem" : "1rem")};
-  flex-wrap: wrap;
+  flex-wrap: ${(props) => (props.column ? "none" : "wrap")};;
   justify-content: ${(props) => (props.column ? "flex-start" : "")};
   flex-direction: ${(props) => (props.column ? "column" : "row")};
   width: 100%;

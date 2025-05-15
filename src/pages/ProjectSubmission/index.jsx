@@ -11,6 +11,7 @@ import InfoModal from "../../components/Modals/InfoModal";
 import { useState } from "react";
 import api from "../../services/axios";
 import { useSelector } from "react-redux";
+import GeneralTextArea from "../../components/GeneralTextArea";
 
 export default function ProjectSubmission() {
   const [projectTheme, setProjectTheme] = useState("");
@@ -20,6 +21,7 @@ export default function ProjectSubmission() {
   const [periodicity, setPeriodicity] = useState("");
   const [availableVacancies, setAvailableVacancies] = useState("");
   const [workload, setWorkload] = useState("");
+  const [description, setDescription] = useState("");
 
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
@@ -108,6 +110,21 @@ export default function ProjectSubmission() {
       formIsValid = false;
     }
 
+    // Validação da descrição
+    if (!description?.trim()) {
+      formErrors.description =
+        "A descrição do motivo da reprovação não pode estar vazia.";
+      formIsValid = false;
+    } else if (!/^[a-zA-ZÀ-ÖØ-öø-ÿ0-9\s.,;!'"()-]+$/.test(description)) {
+      formErrors.description =
+        "A descrição do motivo da reprovação deve conter apenas letras, espaços e números.";
+      formIsValid = false;
+    } else if (description.length < 3 || description.length > 400) {
+      formErrors.description =
+        "A descrição do motivo da reprovação deve ter entre 15 e 400 caracteres.";
+      formIsValid = false;
+    }
+
     setErrors(formErrors);
     return formIsValid;
   };
@@ -142,6 +159,7 @@ export default function ProjectSubmission() {
         creatorName: user.name,
         creatorEmail: user.email,
         responsibleTeacherEmail: role === "student" ? undefined : user.email,
+        description,
       };
 
       await api.post("/projects", data);
@@ -153,6 +171,7 @@ export default function ProjectSubmission() {
       setPeriodicity("");
       setAvailableVacancies("");
       setWorkload("");
+      setDescription("");
       setErrors({});
       setShowModal(true);
     } catch (error) {
@@ -346,6 +365,28 @@ export default function ProjectSubmission() {
               {errors.workload && (
                 <ErrorMessage maxWidth="550px" paddingLeft>
                   {errors.workload}
+                </ErrorMessage>
+              )}
+            </InputContainer>
+            <DividerLine maxWidth="550px" />
+            <InputContainer>
+              <GeneralTextArea
+                value={description}
+                placeholder="Digite a descrição completa..."
+                label="Descrição do projeto"
+                align
+                width="370px"
+                height="130px"
+                error={errors.description}
+                onChange={(e) => {
+                  setDescription(e.target.value);
+                  if (errors.description)
+                    setErrors((prev) => ({ ...prev, description: null }));
+                }}
+              />
+              {errors.description && (
+                <ErrorMessage maxWidth="550px">
+                  {errors.description}
                 </ErrorMessage>
               )}
             </InputContainer>

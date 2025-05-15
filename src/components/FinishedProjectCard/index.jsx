@@ -11,6 +11,7 @@ import {
 import DoneIconGreen from "../../assets/done-icon-green.svg";
 
 import PropTypes from "prop-types";
+import DescriptionButton from "../DescriptionButton";
 
 export default function FinishedProjectCard({
   tema,
@@ -20,6 +21,7 @@ export default function FinishedProjectCard({
   periodicidade,
   publicoAlvo,
   docenteResponsavel,
+  onViewDescription,
 }) {
   return (
     <CardWrapper>
@@ -61,6 +63,7 @@ export default function FinishedProjectCard({
             </Row>
           </Column>
         </InfosContainer>
+        <DescriptionButton onClick={onViewDescription}/>
       </ProjectInfo>
     </CardWrapper>
   );
@@ -74,4 +77,5 @@ FinishedProjectCard.propTypes = {
   periodicidade: PropTypes.string.isRequired,
   publicoAlvo: PropTypes.string.isRequired,
   docenteResponsavel: PropTypes.string.isRequired,
+  onViewDescription: PropTypes.func.isRequired,
 };

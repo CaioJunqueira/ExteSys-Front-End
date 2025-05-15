@@ -13,6 +13,7 @@ export const InputContainer = styled.div`
   align-items: ${(props) => (props.align ? `center` : `start`)};
   justify-content: ${(props) => (props.align ? `space-between` : `start`)};
   width: ${(props) => props.width || "370px"};
+  width: ${(props) => (props.align ? `550px` : ``)};
 `;
 
 export const TextAreaStyle = styled.textarea`

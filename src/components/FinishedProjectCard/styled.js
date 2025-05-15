@@ -14,7 +14,7 @@ export const CardWrapper = styled.div`
   flex-direction: column;
   justify-content: center;
   width: 100%;
-  min-height: 121px;
+  min-height: 175px;
   height: fit-content;
   background-color: ${GeneralBackgroundDarkPurple};
   border-radius: 10px;

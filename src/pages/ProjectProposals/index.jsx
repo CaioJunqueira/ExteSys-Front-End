@@ -6,6 +6,7 @@ import DeleteButton from "../../components/DeleteButton";
 import CloseIconPurple from "../../assets/close-icon-purple.svg";
 import ConfirmModal from "../../components/Modals/ConfirmModal";
 import InfoModal from "../../components/Modals/InfoModal";
+import DescriptionModal from "../../components/Modals/DescriptionModal";
 
 import { useState } from "react";
 import useFilteredProjects from "../../hooks/useFilteredProjects";
@@ -15,13 +16,11 @@ import { useDispatch } from "react-redux";
 import { setSelectedProject } from "../../store/slices/projectSlice";
 import { useSelector } from "react-redux";
 
-
 export default function ProjectProposals() {
   const { filteredProjects, handleFilterChange, reloadProjects } =
     useFilteredProjects("proposta");
 
   const { user } = useSelector((state) => state.auth);
-
 
   const dispatch = useDispatch();
 
@@ -31,6 +30,19 @@ export default function ProjectProposals() {
   const [showApprovalSuccess, setShowApprovalSuccess] = useState(false);
   const [showApprovalError, setShowApprovalError] = useState(false);
   const [showRejectionSuccess, setShowRejectionSuccess] = useState(false);
+  const [isConfirmLoading, setIsConfirmLoading] = useState(false);
+  const [showDescriptionModal, setShowDescriptionModal] = useState(false);
+  const [projectToDescribe, setProjectToDescribe] = useState(null);
+
+  const openDescriptionModal = (project) => {
+    setProjectToDescribe(project);
+    setShowDescriptionModal(true);
+  };
+
+  const closeDescriptionModal = () => {
+    setProjectToDescribe(null);
+    setShowDescriptionModal(false);
+  };
 
   const openApproveModal = (project) => {
     setProjectToHandle(project);
@@ -45,6 +57,7 @@ export default function ProjectProposals() {
   const handleConfirmApprove = async () => {
     try {
       if (!projectToHandle) return;
+      setIsConfirmLoading(true);
 
       await api.patch(`/projects/${projectToHandle.project_id}/approve`, {
         creatorName: projectToHandle.creatorName,
@@ -54,7 +67,7 @@ export default function ProjectProposals() {
 
       await api.patch(`/projects/${projectToHandle.project_id}`, {
         responsibleTeacherEmail: user.email,
-      })
+      });
     } catch (error) {
       if (error.response && error.response.status === 400) {
         setShowApprovalError(true);
@@ -63,6 +76,7 @@ export default function ProjectProposals() {
       setShowApproveModal(false);
       setProjectToHandle(null);
       setShowApprovalSuccess(true);
+      setIsConfirmLoading(false);
       reloadProjects();
     }
   };
@@ -116,7 +130,14 @@ export default function ProjectProposals() {
           text="Tem certeza de que deseja aprovar esta proposta de projeto? Isso o tornará responsável pelo projeto, e ele ficará disponível para todos os alunos."
           onConfirm={handleConfirmApprove}
           onCancel={handleCancel}
+          isLoading={isConfirmLoading}
         />
+      )}
+
+      {showDescriptionModal && projectToDescribe && (
+        <DescriptionModal closeModal={closeDescriptionModal}>
+          {projectToDescribe.description}
+        </DescriptionModal>
       )}
 
       {showRejectModal && (
@@ -125,6 +146,7 @@ export default function ProjectProposals() {
           text="Justifique o motivo da reprovação da proposta de projeto. O aluno receberá uma notificação com o feedback."
           onConfirm={handleConfirmReject}
           onCancel={handleCancel}
+          isLoading={isConfirmLoading}
         />
       )}
 
@@ -139,6 +161,7 @@ export default function ProjectProposals() {
             periodicidade={project.periodicity}
             publicoAlvo={project.target_audience}
             docenteResponsavel={project.responsible_teacher}
+            onViewDescription={() => openDescriptionModal(project)}
           >
             <PurpleButton
               icon={DoneIconWhite}
