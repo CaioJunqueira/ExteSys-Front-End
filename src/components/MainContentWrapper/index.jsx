@@ -9,7 +9,12 @@ import PropTypes from "prop-types";
 import { useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 
-export default function MainContentWrapper({ children, width, columnContent, onFilterSelect }) {
+export default function MainContentWrapper({
+  children,
+  width,
+  columnContent,
+  onFilterSelect,
+}) {
   const location = useLocation();
   const { role } = useSelector((state) => state.auth);
 
@@ -31,7 +36,7 @@ export default function MainContentWrapper({ children, width, columnContent, onF
   const showHeader = location.pathname !== "/project-submission";
 
   return (
-    <ContentWrapper className="content-wrapper" width={width}>
+    <ContentWrapper className="content-wrapper" width={width} role={role}>
       {showHeader && (
         <WrapperHeader className="wrapper-header">
           <Title>{getTitle()}</Title>

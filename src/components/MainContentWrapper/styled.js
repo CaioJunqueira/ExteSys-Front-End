@@ -10,13 +10,20 @@ export const ContentWrapper = styled.div`
   flex-direction: column;
   align-items: center;
   width: ${(props) => props.width || "1145px"};
-  min-height: 570px;
+  justify-content: ${(props) =>
+    props.role === "student" && location.pathname === "/project-submission"
+      ? "center"
+      : ""};
+  padding: 25px;
   overflow-x: hidden;
   background-color: ${MainWrapperBackground};
   border-radius: 10px;
   border: 1px solid ${StrokeContainer};
   z-index: 1;
-  margin: 40px 0;
+  margin: ${(props) =>
+    props.role === "student" && location.pathname === "/project-submission"
+      ? "80px 0"
+      : "40px 0"};
   padding: 25px;
 `;
 
@@ -39,7 +46,7 @@ export const Title = styled.h1`
 export const ChildrenWrapper = styled.div`
   display: ${(props) => (props.column ? "flex" : "flex")};
   gap: ${(props) => (props.column ? "0.5rem" : "1rem")};
-  flex-wrap: ${(props) => (props.column ? "none" : "wrap")};;
+  flex-wrap: ${(props) => (props.column ? "none" : "wrap")};
   justify-content: ${(props) => (props.column ? "flex-start" : "")};
   flex-direction: ${(props) => (props.column ? "column" : "row")};
   width: 100%;

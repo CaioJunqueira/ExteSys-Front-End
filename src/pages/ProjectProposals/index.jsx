@@ -1,17 +1,15 @@
 import MainContentWrapper from "../../components/MainContentWrapper";
-import ProjectCard from "../../components/ProjectCard";
+import ProposalCard from "../../components/ProposalCard";
 import PurpleButton from "../../components/PurpleButton";
 import DoneIconWhite from "../../assets/done-icon-white.svg";
 import DeleteButton from "../../components/DeleteButton";
 import CloseIconPurple from "../../assets/close-icon-purple.svg";
-import ConfirmModal from "../../components/Modals/ConfirmModal";
 import InfoModal from "../../components/Modals/InfoModal";
-import DescriptionModal from "../../components/Modals/DescriptionModal";
+import PopUpEditProject from "../../components/PopUpEditProject";
 
 import { useState } from "react";
 import useFilteredProjects from "../../hooks/useFilteredProjects";
 import TextModal from "../../components/Modals/TextModal";
-import api from "../../services/axios";
 import { useDispatch } from "react-redux";
 import { setSelectedProject } from "../../store/slices/projectSlice";
 import { useSelector } from "react-redux";
@@ -24,61 +22,18 @@ export default function ProjectProposals() {
 
   const dispatch = useDispatch();
 
-  const [showApproveModal, setShowApproveModal] = useState(false);
   const [showRejectModal, setShowRejectModal] = useState(false);
   const [projectToHandle, setProjectToHandle] = useState(null);
   const [showApprovalSuccess, setShowApprovalSuccess] = useState(false);
   const [showApprovalError, setShowApprovalError] = useState(false);
   const [showRejectionSuccess, setShowRejectionSuccess] = useState(false);
   const [isConfirmLoading, setIsConfirmLoading] = useState(false);
-  const [showDescriptionModal, setShowDescriptionModal] = useState(false);
-  const [projectToDescribe, setProjectToDescribe] = useState(null);
-
-  const openDescriptionModal = (project) => {
-    setProjectToDescribe(project);
-    setShowDescriptionModal(true);
-  };
-
-  const closeDescriptionModal = () => {
-    setProjectToDescribe(null);
-    setShowDescriptionModal(false);
-  };
-
-  const openApproveModal = (project) => {
-    setProjectToHandle(project);
-    setShowApproveModal(true);
-  };
+  const [showEditProjectModal, setShowEditProjectModal] = useState(false);
+  const [showEditSuccess, setShowEditSuccess] = useState(false);
 
   const openRejectModal = (project) => {
     dispatch(setSelectedProject(project));
     setShowRejectModal(true);
-  };
-
-  const handleConfirmApprove = async () => {
-    try {
-      if (!projectToHandle) return;
-      setIsConfirmLoading(true);
-
-      await api.patch(`/projects/${projectToHandle.project_id}/approve`, {
-        creatorName: projectToHandle.creatorName,
-        creatorEmail: projectToHandle.creatorEmail,
-        project_theme: projectToHandle.project_theme,
-      });
-
-      await api.patch(`/projects/${projectToHandle.project_id}`, {
-        responsibleTeacherEmail: user.email,
-      });
-    } catch (error) {
-      if (error.response && error.response.status === 400) {
-        setShowApprovalError(true);
-      }
-    } finally {
-      setShowApproveModal(false);
-      setProjectToHandle(null);
-      setShowApprovalSuccess(true);
-      setIsConfirmLoading(false);
-      reloadProjects();
-    }
   };
 
   const handleConfirmReject = () => {
@@ -89,9 +44,21 @@ export default function ProjectProposals() {
   };
 
   const handleCancel = () => {
-    setShowApproveModal(false);
     setShowRejectModal(false);
     setProjectToHandle(null);
+  };
+
+  const openEditProjectModal = (project) => {
+    dispatch(setSelectedProject(project));
+    setShowEditProjectModal(true);
+  };
+  const closeEditProjectModal = () => setShowEditProjectModal(false);
+
+  const handleEditSuccess = () => {
+    closeEditProjectModal();
+    setShowEditSuccess(true);
+    reloadProjects();
+    setTimeout(() => setShowEditSuccess(false), 2500);
   };
 
   return (
@@ -124,22 +91,6 @@ export default function ProjectProposals() {
         />
       )}
 
-      {showApproveModal && (
-        <ConfirmModal
-          title="Confirmar aprovação"
-          text="Tem certeza de que deseja aprovar esta proposta de projeto? Isso o tornará responsável pelo projeto, e ele ficará disponível para todos os alunos."
-          onConfirm={handleConfirmApprove}
-          onCancel={handleCancel}
-          isLoading={isConfirmLoading}
-        />
-      )}
-
-      {showDescriptionModal && projectToDescribe && (
-        <DescriptionModal closeModal={closeDescriptionModal}>
-          {projectToDescribe.description}
-        </DescriptionModal>
-      )}
-
       {showRejectModal && (
         <TextModal
           title="Confirmar reprovação"
@@ -150,9 +101,26 @@ export default function ProjectProposals() {
         />
       )}
 
+      {showEditProjectModal && (
+        <PopUpEditProject
+          closeModal={closeEditProjectModal}
+          onSuccess={handleEditSuccess}
+          isApproval={true}
+        />
+      )}
+
+      {showEditSuccess && (
+        <InfoModal
+          title="Proposta de projeto aprovada com sucesso!"
+          text="O projeto agora está disponível para os alunos."
+          closeModal={() => setShowEditSuccess(false)}
+          duration={2500}
+        />
+      )}
+
       <MainContentWrapper onFilterSelect={handleFilterChange}>
         {filteredProjects.map((project) => (
-          <ProjectCard
+          <ProposalCard
             key={project.project_id}
             tema={project.project_theme}
             areaDeAtuacao={project.project_area}
@@ -161,14 +129,14 @@ export default function ProjectProposals() {
             periodicidade={project.periodicity}
             publicoAlvo={project.target_audience}
             docenteResponsavel={project.responsible_teacher}
-            onViewDescription={() => openDescriptionModal(project)}
+            descricao={project.description}
           >
             <PurpleButton
               icon={DoneIconWhite}
               width="270px"
               height="38px"
               fontSize="13px"
-              onClick={() => openApproveModal(project)}
+              onClick={() => openEditProjectModal(project)}
             >
               Aprovar proposta de projeto
             </PurpleButton>
@@ -182,7 +150,7 @@ export default function ProjectProposals() {
             >
               Reprovar proposta de projeto
             </DeleteButton>
-          </ProjectCard>
+          </ProposalCard>
         ))}
       </MainContentWrapper>
     </>

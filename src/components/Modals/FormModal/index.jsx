@@ -54,7 +54,7 @@ export default function FormModal({
               Cancelar
             </DeleteButton>
             <PurpleButton width="189px" onClick={onConfirm} loading={isLoading}>
-              Confirmar
+              {location.pathname === "available-projects" ? "Confirmar" : "Aprovar proposta"}
             </PurpleButton>
           </Footer>
         </ModalContainer>

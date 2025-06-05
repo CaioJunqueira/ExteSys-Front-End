@@ -3,14 +3,22 @@ import GeneralInput from "../GeneralInput";
 import GeneralErrorMessage from "../GeneralErrorMessage";
 import ErrorMessage from "../ErrorMessage";
 import InputContainer from "../InputContainer";
+import GeneralTextArea from "../GeneralTextArea";
 
 import FormModal from "../Modals/FormModal";
 import PropTypes from "prop-types";
 import { useState, useEffect } from "react";
 import api from "../../services/axios";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
+import { fetchUserData } from "../../store/slices/authSlice";
+import { useLocation } from "react-router-dom";
 
-export default function PopUpEditProject({ closeModal, onSuccess }) {
+export default function PopUpEditProject({
+  closeModal,
+  onSuccess,
+  onApprove,
+  isApproval,
+}) {
   const [projectTheme, setProjectTheme] = useState("");
   const [projectArea, setProjectArea] = useState("");
   const [targetAudience, setTargetAudience] = useState("");
@@ -18,12 +26,24 @@ export default function PopUpEditProject({ closeModal, onSuccess }) {
   const [periodicity, setPeriodicity] = useState("");
   const [availableVacancies, setAvailableVacancies] = useState("");
   const [workload, setWorkload] = useState("");
+  const [description, setDescription] = useState("");
+
+  const location = useLocation();
 
   const [serverError, setServerError] = useState("");
   const [errors, setErrors] = useState({});
   const [isLoading, setIsLoading] = useState(false);
 
   const selectedProject = useSelector((state) => state.project.selectedProject);
+
+  const dispatch = useDispatch();
+  const { user, isAuthenticated } = useSelector((state) => state.auth);
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      dispatch(fetchUserData());
+    }
+  }, [isAuthenticated, dispatch]);
 
   const validateForm = () => {
     let formErrors = {};
@@ -63,15 +83,17 @@ export default function PopUpEditProject({ closeModal, onSuccess }) {
       formIsValid = false;
     }
 
-    // Validação do Docente Responsável
-    if (!responsibleTeacher?.trim()) {
-      formErrors.responsibleTeacher =
-        "Docente responsável não pode estar vazio.";
-      formIsValid = false;
-    } else if (!/^[a-zA-ZÀ-ÖØ-öø-ÿ\s.]+$/.test(responsibleTeacher)) {
-      formErrors.responsibleTeacher =
-        "Docente responsável deve conter apenas letras, espaços e pontos.";
-      formIsValid = false;
+    if (location.pathname === "/available-projects") {
+      // Validação do Docente Responsável
+      if (!responsibleTeacher?.trim()) {
+        formErrors.responsibleTeacher =
+          "Docente responsável não pode estar vazio.";
+        formIsValid = false;
+      } else if (!/^[a-zA-ZÀ-ÖØ-öø-ÿ\s.]+$/.test(responsibleTeacher)) {
+        formErrors.responsibleTeacher =
+          "Docente responsável deve conter apenas letras, espaços e pontos.";
+        formIsValid = false;
+      }
     }
 
     // Validação da Periodicidade
@@ -103,6 +125,20 @@ export default function PopUpEditProject({ closeModal, onSuccess }) {
       formIsValid = false;
     }
 
+    // Validação da descrição
+    if (!description?.trim()) {
+      formErrors.description = "A descrição não pode estar vazia.";
+      formIsValid = false;
+    } else if (!/^[a-zA-ZÀ-ÖØ-öø-ÿ0-9\s.,;!'"()-]+$/.test(description)) {
+      formErrors.description =
+        "A descrição deve conter apenas letras, espaços e números.";
+      formIsValid = false;
+    } else if (description.length < 3 || description.length > 400) {
+      formErrors.description =
+        "A descrição deve ter entre 15 e 400 caracteres.";
+      formIsValid = false;
+    }
+
     setErrors(formErrors);
     return formIsValid;
   };
@@ -116,6 +152,7 @@ export default function PopUpEditProject({ closeModal, onSuccess }) {
       setPeriodicity(selectedProject.periodicity);
       setAvailableVacancies(selectedProject.available_vacancies);
       setWorkload(selectedProject.workload);
+      setDescription(selectedProject.description);
     }
   }, [selectedProject]);
 
@@ -132,18 +169,48 @@ export default function PopUpEditProject({ closeModal, onSuccess }) {
         return string.charAt(0).toUpperCase() + string.slice(1);
       };
 
-      const data = {
-        project_theme: capitalizeFirstLetter(projectTheme.trim()),
-        project_area: capitalizeFirstLetter(projectArea.trim()),
-        target_audience: capitalizeFirstLetter(targetAudience.trim()),
-        responsible_teacher: capitalizeFirstLetter(responsibleTeacher.trim()),
-        periodicity: capitalizeFirstLetter(periodicity.trim()),
-        available_vacancies: availableVacancies,
-        workload,
-      };
+      const data =
+        location.pathname === "/project-proposals"
+          ? {
+              project_theme: capitalizeFirstLetter(projectTheme.trim()),
+              project_area: capitalizeFirstLetter(projectArea.trim()),
+              target_audience: capitalizeFirstLetter(targetAudience.trim()),
+              responsible_teacher: user.name,
+              periodicity: capitalizeFirstLetter(periodicity.trim()),
+              available_vacancies: availableVacancies,
+              workload,
+              description,
+              responsibleTeacherEmail: user.email,
+              status: "disponível",
+            }
+          : {
+              project_theme: capitalizeFirstLetter(projectTheme.trim()),
+              project_area: capitalizeFirstLetter(projectArea.trim()),
+              target_audience: capitalizeFirstLetter(targetAudience.trim()),
+              responsible_teacher: capitalizeFirstLetter(
+                responsibleTeacher.trim()
+              ),
+              periodicity: capitalizeFirstLetter(periodicity.trim()),
+              available_vacancies: availableVacancies,
+              workload,
+              description,
+            };
 
-      await api.put(`/projects/${selectedProject.project_id}`, data);
+      if (location.pathname === "/available-projects") {
+        await api.patch(`/projects/${selectedProject.project_id}`, data);
+      } else {
+        await api.put(
+          `/projects/${selectedProject.project_id}/approve`,
+          data
+        );
+      }
+
       setErrors({});
+
+      if (isApproval && typeof onApprove === "function") {
+        await onApprove();
+      }
+
       onSuccess();
       closeModal();
     } catch (error) {
@@ -169,7 +236,11 @@ export default function PopUpEditProject({ closeModal, onSuccess }) {
   return (
     <>
       <FormModal
-        title="Editar Informações do Projeto"
+        title={
+          location.pathname === "/available-projects"
+            ? "Editar Informações do Projeto"
+            : "Adicione informações e aprove a proposta de projeto"
+        }
         closeModal={closeModal}
         onConfirm={handleSubmit}
         isLoading={isLoading}
@@ -234,28 +305,30 @@ export default function PopUpEditProject({ closeModal, onSuccess }) {
                   </ErrorMessage>
                 )}
               </InputContainer>
-              <InputContainer>
-                <GeneralInput
-                  value={responsibleTeacher}
-                  type="text"
-                  placeholder="Ex: Professor João"
-                  label="Docente responsável"
-                  error={errors.responsibleTeacher}
-                  onChange={(e) => {
-                    setResponsibleTeacher(e.target.value);
-                    if (errors.responsibleTeacher)
-                      setErrors((prev) => ({
-                        ...prev,
-                        responsibleTeacher: null,
-                      }));
-                  }}
-                />
-                {errors.responsibleTeacher && (
-                  <ErrorMessage maxWidth="370px">
-                    {errors.responsibleTeacher}
-                  </ErrorMessage>
-                )}
-              </InputContainer>
+              {location.pathname === "/available-projects" && (
+                <InputContainer>
+                  <GeneralInput
+                    value={responsibleTeacher}
+                    type="text"
+                    placeholder="Ex: Professor João"
+                    label="Docente responsável"
+                    error={errors.responsibleTeacher}
+                    onChange={(e) => {
+                      setResponsibleTeacher(e.target.value);
+                      if (errors.responsibleTeacher)
+                        setErrors((prev) => ({
+                          ...prev,
+                          responsibleTeacher: null,
+                        }));
+                    }}
+                  />
+                  {errors.responsibleTeacher && (
+                    <ErrorMessage maxWidth="370px">
+                      {errors.responsibleTeacher}
+                    </ErrorMessage>
+                  )}
+                </InputContainer>
+              )}
               <InputContainer>
                 <GeneralInput
                   value={periodicity}
@@ -278,8 +351,8 @@ export default function PopUpEditProject({ closeModal, onSuccess }) {
               <InputContainer>
                 <GeneralInput
                   value={availableVacancies}
-                  type="number"
-                  placeholder="Ex: 15 vagas"
+                  type="text"
+                  placeholder="Ex: 15"
                   label="Vagas disponíveis"
                   error={errors.availableVacancies}
                   onChange={(e) => {
@@ -300,8 +373,8 @@ export default function PopUpEditProject({ closeModal, onSuccess }) {
               <InputContainer>
                 <GeneralInput
                   value={workload}
-                  type="number"
-                  placeholder="Ex: 120h"
+                  type="text"
+                  placeholder="Ex: 120"
                   label="Carga horária"
                   error={errors.workload}
                   onChange={(e) => {
@@ -313,6 +386,26 @@ export default function PopUpEditProject({ closeModal, onSuccess }) {
                 {errors.workload && (
                   <ErrorMessage maxWidth="370px">
                     {errors.workload}
+                  </ErrorMessage>
+                )}
+              </InputContainer>
+              <InputContainer>
+                <GeneralTextArea
+                  value={description}
+                  placeholder="Digite a descrição completa..."
+                  label="Descrição do projeto"
+                  width="370px"
+                  height="130px"
+                  error={errors.description}
+                  onChange={(e) => {
+                    setDescription(e.target.value);
+                    if (errors.description)
+                      setErrors((prev) => ({ ...prev, description: null }));
+                  }}
+                />
+                {errors.description && (
+                  <ErrorMessage maxWidth="550px">
+                    {errors.description}
                   </ErrorMessage>
                 )}
               </InputContainer>
@@ -332,4 +425,6 @@ export default function PopUpEditProject({ closeModal, onSuccess }) {
 PopUpEditProject.propTypes = {
   closeModal: PropTypes.func,
   onSuccess: PropTypes.func,
+  onApprove: PropTypes.func,
+  isApproval: PropTypes.bool,
 };
