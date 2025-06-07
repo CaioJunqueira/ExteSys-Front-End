@@ -38,3 +38,9 @@ export const SignUpLink = styled.span`
     margin-left: 5px;
   }
 `;
+
+export const StepButtonContainer = styled.div`
+  display: flex;
+  width: 100%;
+  justify-content: flex-end;
+`
