@@ -1,4 +1,4 @@
-import FilterDropDown from "../FilterDropdown";
+import FilterDropDown from "../FilterDropDown";
 import {
   ContentWrapper,
   WrapperHeader,
