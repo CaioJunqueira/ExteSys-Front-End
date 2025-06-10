@@ -2,7 +2,7 @@ import axios from "axios";
 import Cookies from "js-cookie";
 
 const api = axios.create({
-  baseURL: "extesys-back-end-production.up.railway.app",
+  baseURL: "https://extesys-back-end-production.up.railway.app",
 });
 
 // Interceptor para adicionar o token em todas as requisições
