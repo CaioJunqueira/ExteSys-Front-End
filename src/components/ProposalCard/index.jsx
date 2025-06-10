@@ -16,7 +16,7 @@ export default function ProposalCard({
   return (
     <CardWrapper>
       <ProjectInfo>
-        <Title>Descrição:</Title>
+        <Title>Descrição da proposta:</Title>
         <InfosContainer>
           <Row>
             <span className="infos-text">{descricao}</span>

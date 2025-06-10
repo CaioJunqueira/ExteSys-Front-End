@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
 import { InputContainer, InputWrapper, DigitInput, Label } from "./styled";
+import PropTypes from "prop-types";
 
-export default function OTPInput({ length = 6, onChange }) {
+export default function OTPInput({ length = 6, onChange, error}) {
   const [otp, setOtp] = useState(Array(length).fill(""));
   const inputs = useRef([]);
 
@@ -37,7 +38,7 @@ export default function OTPInput({ length = 6, onChange }) {
 
   return (
     <InputContainer>
-      <Label>Digite o código de verificação</Label>
+      <Label>Digite o código de verificação enviado no e-mail</Label>
       <InputWrapper>
         {otp.map((digit, index) => (
           <DigitInput
@@ -46,6 +47,7 @@ export default function OTPInput({ length = 6, onChange }) {
             inputMode="numeric"
             maxLength="1"
             value={digit}
+            error={error}
             autoFocus={index === 0}
             onChange={(e) => handleChange(e, index)}
             onKeyDown={(e) => handleKeyDown(e, index)}
@@ -55,4 +57,10 @@ export default function OTPInput({ length = 6, onChange }) {
       </InputWrapper>
     </InputContainer>
   );
+}
+
+OTPInput.propTypes = {
+  length: PropTypes.number,
+  onChange: PropTypes.func.isRequired,
+  error: PropTypes.bool,
 }

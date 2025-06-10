@@ -1,5 +1,11 @@
 import { GradientBackgroundWrapper } from "../../styles/GradientBackgroundWrapper";
-import { SignUpForm, Title, SignUpLink, StepButtonContainer } from "./styled";
+import {
+  SignUpForm,
+  Title,
+  SignUpLink,
+  StepButtonContainer,
+  EmailInfo,
+} from "./styled";
 import LogoContainer from "../../components/LogoContainer";
 import AuthenticationCard from "../../components/AuthenticationCard";
 import GeneralInput from "../../components/GeneralInput";
@@ -68,6 +74,11 @@ export default function SignUp() {
           formIsValid = false;
         }
       }
+    } else if (currentStep === 2) {
+      if (!verificationCode || verificationCode.length !== 6) {
+        formErrors.verificationCode = "Código inválido. Digite os 6 dígitos.";
+        formIsValid = false;
+      }
     } else if (currentStep === 3) {
       // Validação da senha
       const specialCharPattern = /[!@#$%^&*(),.?":{}|<>]/;
@@ -95,10 +106,10 @@ export default function SignUp() {
     if (currentStep === 1) {
       try {
         setIsLoading(true);
-        const response = await api.post("/verify-email", { email }); // Ajuste a rota conforme seu backend
+        const response = await api.post("/verify-email", { email });
         setTempId(response.data.tempId);
         setCurrentStep(2);
-      } catch (error) {
+      } catch {
         setServerError(
           "Erro ao enviar código de verificação. Tente novamente."
         );
@@ -108,18 +119,18 @@ export default function SignUp() {
     } else if (currentStep === 2) {
       try {
         setIsLoading(true);
-        await api.post("/verify-code", { tempId, code: verificationCode }); // Ajuste a rota conforme seu backend
+        await api.post("/verify-code", { tempId, code: verificationCode });
         setCurrentStep(3);
       } catch (error) {
+        if (error.response && error.response.status === 400) {
+          setServerError("Código inválido ou expirado.");
+          GeneralErrorMessage("Código inválido ou expirado.");
+        }
         setServerError("Código inválido ou expirado.");
       } finally {
         setIsLoading(false);
       }
     }
-  };
-
-  const handlePreviousStep = () => {
-    setCurrentStep((prev) => prev - 1);
   };
 
   async function handleSubmit(event) {
@@ -227,6 +238,9 @@ export default function SignUp() {
                       <ErrorMessage>{errors.email}</ErrorMessage>
                     )}
                   </InputContainer>
+                  <EmailInfo>
+                    *O código de verificação será enviado para o e-mail inserido
+                  </EmailInfo>
                   <StepButtonContainer>
                     <PurpleButton
                       type="button"
@@ -246,8 +260,26 @@ export default function SignUp() {
                     <OTPInput
                       length={6}
                       value={verificationCode}
-                      onChange={(code) => setVerificationCode(code)}
+                      error={errors.verificationCode}
+                      onChange={(code) => {
+                        setVerificationCode(code);
+                        if (errors.verificationCode) {
+                          setErrors((prev) => ({
+                            ...prev,
+                            verificationCode: null,
+                          }));
+                        }
+                      }}
                     />
+                    {errors.verificationCode && (
+                      <ErrorMessage>{errors.verificationCode}</ErrorMessage>
+                    )}
+
+                    {serverError && (
+                      <GeneralErrorMessage onClose={handleErrorClose}>
+                        {serverError}
+                      </GeneralErrorMessage>
+                    )}
                   </InputContainer>
                   <StepButtonContainer>
                     <PurpleButton

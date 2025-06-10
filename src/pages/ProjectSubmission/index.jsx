@@ -1,6 +1,6 @@
 import MainContentWrapper from "../../components/MainContentWrapper";
 import GeneralInput from "../../components/GeneralInput";
-import { SubmitContainer } from "./styled";
+import { SubmitContainer, DescriptionInfo } from "./styled";
 import PurpleButton from "../../components/PurpleButton";
 import DividerLine from "../../components/DividerLine";
 import InputContainer from "../../components/InputContainer";
@@ -412,13 +412,22 @@ export default function ProjectSubmission() {
                 </ErrorMessage>
               )}
             </InputContainer>
+            {role === "student" && (
+              <>
+                <DescriptionInfo>
+                  *Digite uma descrição completa do projeto que você gostaria de
+                  propor, informando as características principais dele. Essa
+                  descrição deve conter entre 15 e 400 caracteres.
+                </DescriptionInfo>
+              </>
+            )}
             {serverError && (
               <GeneralErrorMessage onClose={handleErrorClose}>
                 {serverError}
               </GeneralErrorMessage>
             )}
             <PurpleButton type="submit" loading={isLoading}>
-              {role === "student" ? "Cadastrar proposta" : "Cadastrar projeto"}
+              {role === "student" ? "Enviar proposta" : "Cadastrar projeto"}
             </PurpleButton>
           </SubmitContainer>
         </form>

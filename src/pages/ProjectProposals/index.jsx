@@ -12,22 +12,20 @@ import useFilteredProjects from "../../hooks/useFilteredProjects";
 import TextModal from "../../components/Modals/TextModal";
 import { useDispatch } from "react-redux";
 import { setSelectedProject } from "../../store/slices/projectSlice";
-import { useSelector } from "react-redux";
 
 export default function ProjectProposals() {
   const { filteredProjects, handleFilterChange, reloadProjects } =
     useFilteredProjects("proposta");
 
-  const { user } = useSelector((state) => state.auth);
 
   const dispatch = useDispatch();
 
   const [showRejectModal, setShowRejectModal] = useState(false);
-  const [projectToHandle, setProjectToHandle] = useState(null);
+  const [, setProjectToHandle] = useState(null);
   const [showApprovalSuccess, setShowApprovalSuccess] = useState(false);
   const [showApprovalError, setShowApprovalError] = useState(false);
   const [showRejectionSuccess, setShowRejectionSuccess] = useState(false);
-  const [isConfirmLoading, setIsConfirmLoading] = useState(false);
+  const [isConfirmLoading] = useState(false);
   const [showEditProjectModal, setShowEditProjectModal] = useState(false);
   const [showEditSuccess, setShowEditSuccess] = useState(false);
 

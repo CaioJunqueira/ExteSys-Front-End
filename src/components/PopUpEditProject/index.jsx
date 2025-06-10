@@ -133,7 +133,7 @@ export default function PopUpEditProject({
       formErrors.description =
         "A descrição deve conter apenas letras, espaços e números.";
       formIsValid = false;
-    } else if (description.length < 3 || description.length > 400) {
+    } else if (description.length < 15 || description.length > 400) {
       formErrors.description =
         "A descrição deve ter entre 15 e 400 caracteres.";
       formIsValid = false;

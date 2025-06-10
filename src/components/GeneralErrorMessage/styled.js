@@ -1,23 +1,24 @@
-import styled from 'styled-components';
+import styled from "styled-components";
+import { PrimaryWhite } from "../../config/colors"
 
 export const ErrorContainer = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #f8d7da;
-  color: #721c24;
-  border: 1px solid #f5c6cb;
-  border-radius: 10px;
-  padding: 9px;
+  background-color:rgb(125, 7, 23);
+  opacity: 70%;
+  color: ${PrimaryWhite};
+  border: 1px solid rgb(125, 7, 23);
+  border-radius: 8px;
+  padding: 8px;
   text-align: start;
   font-family: 'Manrope', sans-serif;
   font-size: 13px;
+  font-weight: 500;
   max-width: 261px;
-  
 `;
 
 export const CloseButton = styled.button`
-
   align-items: center;
   background: transparent;
   border: none;
@@ -25,7 +26,8 @@ export const CloseButton = styled.button`
   margin-left: 54px;
   height: 14px;
 
-  .close-button{
-    width: 14px;
+  .close-button {
+    width: 12px;
+    height: 12px;;
   }
 `;

@@ -5,14 +5,14 @@ export const InputContainer = styled.div`
   display: flex;
   flex-direction: column;
   justify-content: center;
-  margin: 20px 0;
+  margin: 10px 0;
 `;
 
 export const InputWrapper = styled.div`
   display: flex;
   gap: 8px;
   justify-content: center;
-  margin: 20px 0;
+  margin: 10px 0;
 `;
 
 export const DigitInput = styled.input`
@@ -23,8 +23,8 @@ export const DigitInput = styled.input`
   background: transparent;
   outline: none;
   color: ${PrimaryWhite};
-  width: 45px;
-  height: 55px;
+  width: 38px;
+  height: 48px;
   text-align: center;
   font-size: 20px;
 

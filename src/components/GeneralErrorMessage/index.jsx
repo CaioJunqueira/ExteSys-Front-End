@@ -1,6 +1,6 @@
 import PropTypes from "prop-types";
 import { ErrorContainer, CloseButton } from "./styled";
-import CloseIcon from '../../assets/red-close-icon.svg'
+import CloseIcon from '../../assets/white-close-icon.svg'
 
 export default function GeneralErrorMessage({ children, onClose }) {
   return (
