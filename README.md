@@ -53,6 +53,9 @@ git add .
 git commit -m "Sua mensagem de confirmação aqui"
 git push
 ```
+
+- Teste de PR 1.0
+
 ### Recomendação de extensões:
 
 - **Prettier:** Auto formatador de código, para padronizar a indentação do código;
